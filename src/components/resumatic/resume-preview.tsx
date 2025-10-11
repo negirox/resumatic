@@ -1,0 +1,33 @@
+'use client';
+
+import { useContext } from 'react';
+import { ResumeContext } from '@/contexts/resume-context';
+import { Card, CardContent } from '@/components/ui/card';
+import ModernTemplate from './templates/modern';
+import ProfessionalTemplate from './templates/professional';
+import CleanTemplate from './templates/clean';
+
+const templates = {
+  modern: ModernTemplate,
+  professional: ProfessionalTemplate,
+  clean: CleanTemplate,
+};
+
+export default function ResumePreview() {
+  const { resumeData, template } = useContext(ResumeContext);
+  const SelectedTemplate = templates[template];
+
+  return (
+    <Card className="shadow-lg">
+        <CardContent className="p-2 md:p-4">
+            <div id="resume-preview" className="w-full aspect-[8.5/11] bg-white text-black overflow-hidden shadow-2xl">
+              <div className="transform scale-[0.3] sm:scale-[0.4] md:scale-[0.5] lg:scale-100 origin-top-left">
+                  <div className="w-[816px] h-[1056px]">
+                      {SelectedTemplate && <SelectedTemplate data={resumeData} />}
+                  </div>
+              </div>
+            </div>
+        </CardContent>
+    </Card>
+  );
+}
