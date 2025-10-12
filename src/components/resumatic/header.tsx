@@ -35,22 +35,19 @@ export default function Header() {
   const handleExportPdf = () => {
     const resumeElement = document.getElementById('resume-content');
     if (resumeElement) {
-      const { width, height } = resumeElement.getBoundingClientRect();
       html2canvas(resumeElement, {
         scale: 2, // Higher scale for better quality
         useCORS: true,
-        width: width,
-        height: height,
-        windowWidth: width,
-        windowHeight: height,
+        width: 816,
+        height: 1056,
       }).then((canvas) => {
         const imgData = canvas.toDataURL('image/png');
         const pdf = new jsPDF({
           orientation: 'portrait',
           unit: 'px',
-          format: [width, height],
+          format: [816, 1056],
         });
-        pdf.addImage(imgData, 'PNG', 0, 0, width, height);
+        pdf.addImage(imgData, 'PNG', 0, 0, 816, 1056);
         pdf.save('resume.pdf');
       });
     }
