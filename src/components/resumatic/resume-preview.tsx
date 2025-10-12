@@ -24,11 +24,9 @@ export default function ResumePreview() {
   return (
     <Card className="shadow-lg">
         <CardContent className="p-2 md:p-4">
-            <div id="resume-preview" className="w-full aspect-[8.5/11] bg-white text-black overflow-hidden shadow-2xl">
-              <div className="transform scale-[0.3] sm:scale-[0.4] md:scale-[0.5] lg:scale-100 origin-top-left">
-                  <div className="w-[816px] h-[1056px]">
-                      {SelectedTemplate && <SelectedTemplate data={resumeData} />}
-                  </div>
+            <div id="resume-preview" className="w-full aspect-[8.5/11] overflow-auto bg-gray-100">
+              <div id="resume-content" className="w-[816px] h-[1056px] bg-white text-black shadow-2xl mx-auto">
+                  {SelectedTemplate && <SelectedTemplate data={resumeData} />}
               </div>
             </div>
         </CardContent>

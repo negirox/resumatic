@@ -12,7 +12,9 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
+} from "@/components/ui/dropdown-menu";
+import jsPDF from 'jspdf';
+import html2canvas from 'html2canvas';
 
 export default function Header() {
   const { template, dispatch } = useContext(ResumeContext);
@@ -31,7 +33,24 @@ export default function Header() {
   };
 
   const handleExportPdf = () => {
-    window.print();
+    const resumeElement = document.getElementById('resume-content');
+    if (resumeElement) {
+      html2canvas(resumeElement, {
+        scale: 2, // Higher scale for better quality
+        useCORS: true,
+        width: 816,
+        height: 1056,
+      }).then((canvas) => {
+        const imgData = canvas.toDataURL('image/png');
+        const pdf = new jsPDF({
+          orientation: 'portrait',
+          unit: 'px',
+          format: [816, 1056],
+        });
+        pdf.addImage(imgData, 'PNG', 0, 0, 816, 1056);
+        pdf.save('resume.pdf');
+      });
+    }
   };
 
   const handleExportDocx = () => {
