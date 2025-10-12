@@ -46,7 +46,7 @@ export type ResumeData = {
   projects: Project[];
 };
 
-export type Template = 'modern' | 'professional' | 'clean';
+export type Template = 'modern' | 'professional' | 'clean' | 'creative' | 'minimalist';
 
 export type Action =
   | { type: 'SET_STATE'; payload: ResumeState }

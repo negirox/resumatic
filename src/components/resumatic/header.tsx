@@ -56,6 +56,8 @@ export default function Header() {
                 <SelectItem value="modern">Modern</SelectItem>
                 <SelectItem value="professional">Professional</SelectItem>
                 <SelectItem value="clean">Clean</SelectItem>
+                <SelectItem value="creative">Creative</SelectItem>
+                <SelectItem value="minimalist">Minimalist</SelectItem>
             </SelectContent>
             </Select>
         </div>
@@ -90,6 +92,8 @@ export default function Header() {
                             <SelectItem value="modern">Modern</SelectItem>
                             <SelectItem value="professional">Professional</SelectItem>
                             <SelectItem value="clean">Clean</SelectItem>
+                            <SelectItem value="creative">Creative</SelectItem>
+                            <SelectItem value="minimalist">Minimalist</SelectItem>
                         </SelectContent>
                     </Select>
                 </div>

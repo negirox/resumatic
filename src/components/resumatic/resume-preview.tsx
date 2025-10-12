@@ -6,11 +6,15 @@ import { Card, CardContent } from '@/components/ui/card';
 import ModernTemplate from './templates/modern';
 import ProfessionalTemplate from './templates/professional';
 import CleanTemplate from './templates/clean';
+import CreativeTemplate from './templates/creative';
+import MinimalistTemplate from './templates/minimalist';
 
 const templates = {
   modern: ModernTemplate,
   professional: ProfessionalTemplate,
   clean: CleanTemplate,
+  creative: CreativeTemplate,
+  minimalist: MinimalistTemplate,
 };
 
 export default function ResumePreview() {
