@@ -15,6 +15,10 @@ import {
 } from "@/components/ui/dropdown-menu";
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
+import { Packer } from 'docx';
+import { saveAs } from 'file-saver';
+import htmlToDocx from 'html-to-docx';
+
 
 export default function Header() {
   const { template, dispatch } = useContext(ResumeContext);
@@ -53,12 +57,53 @@ export default function Header() {
     }
   };
 
-  const handleExportDocx = () => {
-    toast({
-      title: "Feature not available",
-      description: "DOCX export is coming soon!",
-      variant: 'destructive',
-    });
+  const handleExportDocx = async () => {
+    const resumeElement = document.getElementById('resume-content');
+    if (resumeElement) {
+      const content = `
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <meta charset="UTF-8">
+          <title>Resume</title>
+          <style>
+            body {
+              font-family: Arial, sans-serif;
+              font-size: 12px;
+              color: #333;
+            }
+            h1, h2, h3, h4, h5, h6 {
+              margin: 0;
+            }
+            ul {
+              margin: 0;
+              padding-left: 20px;
+            }
+          </style>
+        </head>
+        <body>
+          ${resumeElement.innerHTML}
+        </body>
+        </html>
+      `;
+
+      try {
+        const fileBuffer = await htmlToDocx(content, undefined, {
+          table: { row: { cantSplit: true } },
+          footer: false,
+          header: false,
+        });
+
+        saveAs(fileBuffer as Blob, 'resume.docx');
+      } catch(e) {
+         toast({
+          title: "Error exporting DOCX",
+          description: "There was a problem generating the DOCX file.",
+          variant: 'destructive',
+        });
+        console.error(e);
+      }
+    }
   };
 
   return (
