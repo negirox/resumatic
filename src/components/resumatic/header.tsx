@@ -1,9 +1,9 @@
 'use client';
 
-import { useContext } from 'react';
+import { useContext, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Download, Save, Menu } from 'lucide-react';
+import { Download, Save, Menu, Loader2 } from 'lucide-react';
 import { ResumeContext } from '@/contexts/resume-context';
 import type { Template } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
@@ -15,10 +15,14 @@ import {
 } from "@/components/ui/dropdown-menu";
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
+import { saveAs } from 'file-saver';
+import { generateDocx } from '@/app/actions';
+
 
 export default function Header() {
   const { template, dispatch } = useContext(ResumeContext);
   const { toast } = useToast();
+  const [isExportingDocx, setIsExportingDocx] = useState(false);
 
   const handleTemplateChange = (value: Template) => {
     dispatch({ type: 'SET_TEMPLATE', payload: value });
@@ -53,12 +57,60 @@ export default function Header() {
     }
   };
 
-  const handleExportDocx = () => {
-    toast({
-      title: "Feature not available",
-      description: "DOCX export is coming soon!",
-      variant: 'destructive',
-    });
+  const handleExportDocx = async () => {
+    setIsExportingDocx(true);
+    const resumeElement = document.getElementById('resume-content');
+    if (resumeElement) {
+      const content = `
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <meta charset="UTF-8">
+          <title>Resume</title>
+          <style>
+            body {
+              font-family: Arial, sans-serif;
+              font-size: 12px;
+              color: #333;
+            }
+            h1, h2, h3, h4, h5, h6 {
+              margin: 0;
+            }
+            ul {
+              margin: 0;
+              padding-left: 20px;
+            }
+          </style>
+        </head>
+        <body>
+          ${resumeElement.innerHTML}
+        </body>
+        </html>
+      `;
+
+      try {
+        const base64 = await generateDocx(content);
+        const byteCharacters = atob(base64);
+        const byteNumbers = new Array(byteCharacters.length);
+        for (let i = 0; i < byteCharacters.length; i++) {
+            byteNumbers[i] = byteCharacters.charCodeAt(i);
+        }
+        const byteArray = new Uint8Array(byteNumbers);
+        const blob = new Blob([byteArray], {type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+        saveAs(blob, 'resume.docx');
+      } catch(e) {
+         toast({
+          title: "Error exporting DOCX",
+          description: "There was a problem generating the DOCX file.",
+          variant: 'destructive',
+        });
+        console.error(e);
+      } finally {
+        setIsExportingDocx(false);
+      }
+    } else {
+        setIsExportingDocx(false);
+    }
   };
 
   return (
@@ -87,8 +139,9 @@ export default function Header() {
           <Button onClick={handleExportPdf}>
             <Download className="mr-2 h-4 w-4" /> PDF
           </Button>
-          <Button onClick={handleExportDocx} variant="secondary">
-            <Download className="mr-2 h-4 w-4" /> DOCX
+          <Button onClick={handleExportDocx} variant="secondary" disabled={isExportingDocx}>
+            {isExportingDocx ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Download className="mr-2 h-4 w-4" />}
+            DOCX
           </Button>
         </div>
       </div>
@@ -123,8 +176,9 @@ export default function Header() {
             <DropdownMenuItem onClick={handleExportPdf}>
                 <Download className="mr-2 h-4 w-4" /> Export PDF
             </DropdownMenuItem>
-            <DropdownMenuItem onClick={handleExportDocx}>
-                <Download className="mr-2 h-4 w-4" /> Export DOCX
+            <DropdownMenuItem onClick={handleExportDocx} disabled={isExportingDocx}>
+                {isExportingDocx ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Download className="mr-2 h-4 w-4" />}
+                Export DOCX
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

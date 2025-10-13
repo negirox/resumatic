@@ -7,10 +7,13 @@ const SectionTitle = ({ children }: { children: React.ReactNode }) => (
 );
 
 export default function MinimalistTemplate({ data }: { data: ResumeData }) {
-    const { personalInfo, experience, education, skills, projects } = data;
+    const { personalInfo, experience, education, skills, projects, certifications, styles } = data;
+    
+    const accentColor = styles.accentColor;
+    const fontFamily = styles.fontFamily;
     
     return (
-        <div className="w-full h-full bg-white text-gray-800 p-12 font-light text-sm tracking-wide">
+        <div className="w-full h-full bg-white text-gray-800 p-12 font-light text-sm tracking-wide" style={{fontFamily}}>
             <header className="mb-10 text-center">
                 <h1 className="text-3xl tracking-widest uppercase">{personalInfo.name}</h1>
                 <p className="mt-2 text-base text-gray-600">{personalInfo.summary}</p>
@@ -20,7 +23,7 @@ export default function MinimalistTemplate({ data }: { data: ResumeData }) {
                 <div className="grid grid-cols-3 gap-10">
                     {/* Main Column */}
                     <div className="col-span-2">
-                        {experience.length > 0 && <div>
+                        {experience?.length > 0 && <div>
                             <SectionTitle>Experience</SectionTitle>
                             <div className="space-y-5">
                                 {experience.map(exp => (
@@ -38,16 +41,28 @@ export default function MinimalistTemplate({ data }: { data: ResumeData }) {
                             </div>
                         </div>}
 
-                         {projects.length > 0 && <div>
+                         {projects?.length > 0 && <div>
                             <SectionTitle>Projects</SectionTitle>
                             <div className="space-y-4">
                                 {projects.map(proj => (
                                     <div key={proj.id}>
                                          <div className="flex items-baseline gap-2">
                                             <h4 className="font-normal text-base">{proj.name}</h4>
-                                            {proj.url && <a href={proj.url} className="text-gray-500 hover:underline text-xs">{proj.url}</a>}
+                                            {proj.url && <a href={proj.url} className="hover:underline text-xs" style={{color: accentColor}}>{proj.url}</a>}
                                         </div>
                                         <p className="text-xs mt-1 text-gray-500">{proj.description}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>}
+                        {certifications?.length > 0 && <div>
+                            <SectionTitle>Certifications & Awards</SectionTitle>
+                            <div className="space-y-3">
+                                {certifications.map(cert => (
+                                     <div key={cert.id} className="text-xs">
+                                        <h4 className="font-normal text-sm">{cert.name}</h4>
+                                        <p className="text-gray-600">{cert.issuer}</p>
+                                        <p className="text-gray-400">{cert.date}</p>
                                     </div>
                                 ))}
                             </div>
@@ -62,11 +77,11 @@ export default function MinimalistTemplate({ data }: { data: ResumeData }) {
                                 {personalInfo.email && <p>{personalInfo.email}</p>}
                                 {personalInfo.phone && <p>{personalInfo.phone}</p>}
                                 {personalInfo.address && <p>{personalInfo.address}</p>}
-                                {personalInfo.website && <p><a href={personalInfo.website} className="text-blue-600 hover:underline">{personalInfo.website}</a></p>}
+                                {personalInfo.website && <p><a href={personalInfo.website} className="hover:underline" style={{color: accentColor}}>{personalInfo.website}</a></p>}
                             </div>
                         </div>
 
-                        {education.length > 0 && <div>
+                        {education?.length > 0 && <div>
                             <SectionTitle>Education</SectionTitle>
                             <div className="space-y-3">
                                 {education.map(edu => (
@@ -80,7 +95,7 @@ export default function MinimalistTemplate({ data }: { data: ResumeData }) {
                             </div>
                         </div>}
 
-                        {skills.length > 0 && <div>
+                        {skills?.length > 0 && <div>
                             <SectionTitle>Skills</SectionTitle>
                             <div className="space-y-1 text-xs">
                                 {skills.map(skill => <p key={skill.id}>{skill.name}</p>)}

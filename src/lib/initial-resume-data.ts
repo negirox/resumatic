@@ -53,4 +53,16 @@ export const initialResumeData: ResumeData = {
       url: 'janedoe.com',
     },
   ],
+  certifications: [
+    {
+      id: 'cert-1',
+      name: 'Certified React Developer',
+      issuer: 'React University',
+      date: '2021-08',
+    },
+  ],
+  styles: {
+    accentColor: 'hsl(221, 68%, 32%)',
+    fontFamily: 'Inter',
+  }
 };
