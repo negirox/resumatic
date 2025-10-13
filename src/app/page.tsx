@@ -44,16 +44,6 @@ export default function HomePage() {
                 <Link href="/build">Create Your Resume Now</Link>
               </Button>
             </div>
-             <div className="mt-16">
-                <Image 
-                    src="https://storage.googleapis.com/aifire.co/images/yLgVAnJcQb.png"
-                    alt="Resumatic Screenshot"
-                    width={1200}
-                    height={700}
-                    className="rounded-lg shadow-2xl mx-auto"
-                    data-ai-hint="resume builder screenshot"
-                />
-            </div>
           </div>
         </section>
 
