@@ -38,12 +38,20 @@ export type Project = {
   url: string;
 };
 
+export type Certification = {
+  id: string;
+  name: string;
+  issuer: string;
+  date: string;
+};
+
 export type ResumeData = {
   personalInfo: PersonalInfo;
   education: Education[];
   experience: Experience[];
   skills: Skill[];
   projects: Project[];
+  certifications: Certification[];
 };
 
 export type Template = 'modern' | 'professional' | 'clean' | 'creative' | 'minimalist';
@@ -63,6 +71,9 @@ export type Action =
   | { type: 'ADD_PROJECT' }
   | { type: 'REMOVE_PROJECT'; payload: { id: string } }
   | { type: 'UPDATE_PROJECT'; payload: { id: string; data: Partial<Project> } }
+  | { type: 'ADD_CERTIFICATION' }
+  | { type: 'REMOVE_CERTIFICATION'; payload: { id: string } }
+  | { type: 'UPDATE_CERTIFICATION'; payload: { id: string; data: Partial<Certification> } }
   | { type: 'SET_TEMPLATE'; payload: Template };
 
 export interface ResumeState {

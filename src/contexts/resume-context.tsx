@@ -42,6 +42,12 @@ function resumeReducer(state: ResumeState, action: Action): ResumeState {
       return { ...state, resumeData: { ...state.resumeData, projects: state.resumeData.projects.filter(proj => proj.id !== action.payload.id) } };
     case 'UPDATE_PROJECT':
       return { ...state, resumeData: { ...state.resumeData, projects: state.resumeData.projects.map(proj => proj.id === action.payload.id ? { ...proj, ...action.payload.data } : proj) } };
+    case 'ADD_CERTIFICATION':
+      return { ...state, resumeData: { ...state.resumeData, certifications: [...state.resumeData.certifications, { id: crypto.randomUUID(), name: '', issuer: '', date: '' }] } };
+    case 'REMOVE_CERTIFICATION':
+      return { ...state, resumeData: { ...state.resumeData, certifications: state.resumeData.certifications.filter(cert => cert.id !== action.payload.id) } };
+    case 'UPDATE_CERTIFICATION':
+      return { ...state, resumeData: { ...state.resumeData, certifications: state.resumeData.certifications.map(cert => cert.id === action.payload.id ? { ...cert, ...action.payload.data } : cert) } };
     default:
       return state;
   }

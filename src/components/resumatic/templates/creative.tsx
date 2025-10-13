@@ -1,6 +1,6 @@
 'use client';
 import type { ResumeData } from '@/lib/types';
-import { Mail, Phone, Home, Globe, Star, Zap, Rocket } from 'lucide-react';
+import { Mail, Phone, Home, Globe, Star, Zap, Rocket, Award } from 'lucide-react';
 
 const SectionTitle = ({ icon, children }: { icon: React.ReactNode, children: React.ReactNode }) => (
     <h3 className="text-2xl font-bold text-gray-800 flex items-center gap-2 mb-4 mt-6">
@@ -10,7 +10,7 @@ const SectionTitle = ({ icon, children }: { icon: React.ReactNode, children: Rea
 );
 
 export default function CreativeTemplate({ data }: { data: ResumeData }) {
-    const { personalInfo, experience, education, skills, projects } = data;
+    const { personalInfo, experience, education, skills, projects, certifications } = data;
     
     return (
         <div className="w-full h-full bg-slate-50 text-gray-800 p-8 font-sans flex flex-col text-sm">
@@ -74,6 +74,19 @@ export default function CreativeTemplate({ data }: { data: ResumeData }) {
                         </div>
                     </div>}
                 </div>
+
+                {certifications.length > 0 && <div>
+                    <SectionTitle icon={<Award className="text-emerald-500" />}>Certifications & Awards</SectionTitle>
+                    <div className="space-y-3">
+                        {certifications.map(cert => (
+                            <div key={cert.id} className='bg-white p-3 rounded-lg shadow-sm'>
+                                <h4 className="font-semibold">{cert.name}</h4>
+                                <p className='text-sm text-gray-600'>{cert.issuer}</p>
+                                <p className="text-gray-500 text-xs">{cert.date}</p>
+                            </div>
+                        ))}
+                    </div>
+                </div>}
 
 
                 {projects.length > 0 && <div>

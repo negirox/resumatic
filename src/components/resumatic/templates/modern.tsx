@@ -8,7 +8,7 @@ const SectionTitle = ({ children }: { children: React.ReactNode }) => (
 );
 
 export default function ModernTemplate({ data }: { data: ResumeData }) {
-    const { personalInfo, experience, education, skills, projects } = data;
+    const { personalInfo, experience, education, skills, projects, certifications } = data;
     
     return (
         <div className="w-full h-full bg-white text-gray-800 font-sans flex text-sm">
@@ -45,11 +45,23 @@ export default function ModernTemplate({ data }: { data: ResumeData }) {
                         </div>
                     ))}
                 </div>}
+                 {certifications.length > 0 && <div className="mt-6">
+                    <h2 className="text-base font-semibold text-blue-800 uppercase tracking-wider mb-2">Certifications</h2>
+                    {certifications.map((cert, index) => (
+                        <div key={cert.id} className="text-xs">
+                            <p className="font-bold">{cert.name}</p>
+                            <p>{cert.issuer}</p>
+                            <p className="text-gray-500">{cert.date}</p>
+                            {index < certifications.length - 1 && <Separator className="my-2 bg-blue-200" />}
+                        </div>
+                    ))}
+                </div>}
             </div>
 
             {/* Right Column */}
             <div className="w-2/3 p-6 space-y-4">
                 {personalInfo.summary && <div>
+                    <SectionTitle>Summary</SectionTitle>
                     <p className="text-xs leading-relaxed">{personalInfo.summary}</p>
                 </div>}
 

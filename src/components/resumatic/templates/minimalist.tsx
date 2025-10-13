@@ -7,7 +7,7 @@ const SectionTitle = ({ children }: { children: React.ReactNode }) => (
 );
 
 export default function MinimalistTemplate({ data }: { data: ResumeData }) {
-    const { personalInfo, experience, education, skills, projects } = data;
+    const { personalInfo, experience, education, skills, projects, certifications } = data;
     
     return (
         <div className="w-full h-full bg-white text-gray-800 p-12 font-light text-sm tracking-wide">
@@ -48,6 +48,18 @@ export default function MinimalistTemplate({ data }: { data: ResumeData }) {
                                             {proj.url && <a href={proj.url} className="text-gray-500 hover:underline text-xs">{proj.url}</a>}
                                         </div>
                                         <p className="text-xs mt-1 text-gray-500">{proj.description}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>}
+                        {certifications.length > 0 && <div>
+                            <SectionTitle>Certifications & Awards</SectionTitle>
+                            <div className="space-y-3">
+                                {certifications.map(cert => (
+                                     <div key={cert.id} className="text-xs">
+                                        <h4 className="font-normal text-sm">{cert.name}</h4>
+                                        <p className="text-gray-600">{cert.issuer}</p>
+                                        <p className="text-gray-400">{cert.date}</p>
                                     </div>
                                 ))}
                             </div>

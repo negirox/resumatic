@@ -44,7 +44,7 @@ export default function PersonalInfoForm() {
         <Input id="website" name="website" value={personalInfo.website} onChange={handleChange} placeholder="janedoe.com" />
       </div>
       <div className="space-y-2">
-        <Label htmlFor="summary">Professional Summary</Label>
+        <Label htmlFor="summary">Summary / Objective</Label>
         <Textarea id="summary" name="summary" value={personalInfo.summary} onChange={handleChange} placeholder="A brief summary of your professional background..." rows={4} />
       </div>
     </div>

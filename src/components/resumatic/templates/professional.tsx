@@ -7,7 +7,7 @@ const SectionTitle = ({ children }: { children: React.ReactNode }) => (
 );
 
 export default function ProfessionalTemplate({ data }: { data: ResumeData }) {
-    const { personalInfo, experience, education, skills, projects } = data;
+    const { personalInfo, experience, education, skills, projects, certifications } = data;
     
     return (
         <div className="w-full h-full bg-white text-gray-800 p-8 font-serif text-base">
@@ -77,6 +77,21 @@ export default function ProfessionalTemplate({ data }: { data: ResumeData }) {
                                     {proj.url && <a href={proj.url} className="text-blue-600 hover:underline text-xs">{proj.url}</a>}
                                 </div>
                                 <p className="text-xs">{proj.description}</p>
+                            </div>
+                        ))}
+                    </div>
+                </div>}
+                
+                {certifications.length > 0 && <div>
+                    <SectionTitle>Certifications & Awards</SectionTitle>
+                    <div className="space-y-2">
+                        {certifications.map(cert => (
+                            <div key={cert.id} className="text-sm flex justify-between">
+                                <div>
+                                    <h4 className="font-bold">{cert.name}</h4>
+                                    <p>{cert.issuer}</p>
+                                </div>
+                                <p className="text-gray-500">{cert.date}</p>
                             </div>
                         ))}
                     </div>
