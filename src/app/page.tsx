@@ -3,6 +3,7 @@
 import Header from '@/components/resumatic/header';
 import ResumeForm from '@/components/resumatic/resume-form';
 import ResumePreview from '@/components/resumatic/resume-preview';
+import Footer from '@/components/resumatic/footer';
 import { ResumeProvider } from '@/contexts/resume-context';
 
 export default function ResumaticPage() {
@@ -20,6 +21,7 @@ export default function ResumaticPage() {
             </div>
           </div>
         </main>
+        <Footer />
       </div>
     </ResumeProvider>
   );
