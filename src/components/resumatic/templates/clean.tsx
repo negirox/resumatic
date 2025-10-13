@@ -20,7 +20,7 @@ export default function CleanTemplate({ data }: { data: ResumeData }) {
                     {personalInfo.email && <span className="flex items-center gap-2"><Mail size={14} />{personalInfo.email}</span>}
                     {personalInfo.phone && <span className="flex items-center gap-2"><Phone size={14} />{personalInfo.phone}</span>}
                     {personalInfo.address && <span className="flex items-center gap-2"><Home size={14} />{personalInfo.address}</span>}
-                    {personalInfo.website && <span className="flex items-center gap-2"><Globe size={14} />{personalInfo.website}</span>}
+                    {personalInfo.website && <a href={`//${personalInfo.website}`} className="flex items-center gap-2 hover:underline"><Globe size={14} />{personalInfo.website}</a>}
                 </div>
             </header>
             
@@ -76,7 +76,7 @@ export default function CleanTemplate({ data }: { data: ResumeData }) {
                             <div key={proj.id}>
                                  <div className="flex items-baseline gap-2">
                                     <h4 className="font-semibold text-base">{proj.name}</h4>
-                                    {proj.url && <a href={proj.url} className="hover:underline text-xs" style={{color: accentColor}}>{proj.url}</a>}
+                                    {proj.url && <a href={`//${proj.url}`} className="hover:underline text-xs" style={{color: accentColor}}>{proj.url}</a>}
                                 </div>
                                 <p className="text-xs mt-1">{proj.description}</p>
                             </div>

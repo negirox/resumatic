@@ -94,7 +94,7 @@ export default function ModernTemplate({ data }: { data: ResumeData }) {
                             <div key={proj.id} className="text-xs">
                                 <div className="flex justify-between items-baseline">
                                     <h4 className="font-bold">{proj.name}</h4>
-                                    {proj.url && <a href={proj.url} className="hover:underline" style={{color: accentColor}}>{proj.url}</a>}
+                                    {proj.url && <a href={`//${proj.url}`} className="hover:underline" style={{color: accentColor}}>{proj.url}</a>}
                                 </div>
                                 <p>{proj.description}</p>
                             </div>
