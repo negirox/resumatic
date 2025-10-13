@@ -34,10 +34,10 @@ export default function SkillsForm() {
     <div className="space-y-4 p-1">
       <Card className="bg-muted/50">
         <CardContent className="p-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+            <div className="flex flex-wrap gap-4">
                 {resumeData.skills.map((skill) => (
-                    <div key={skill.id} className="flex items-center gap-2">
-                        <Input name="name" value={skill.name} onChange={(e) => handleNameChange(skill.id, e)} placeholder="e.g. JavaScript" />
+                    <div key={skill.id} className="flex flex-grow items-center gap-2 min-w-[300px]">
+                        <Input name="name" value={skill.name} onChange={(e) => handleNameChange(skill.id, e)} placeholder="e.g. JavaScript" className="flex-1" />
                         <Select value={skill.level} onValueChange={(value: Skill['level']) => handleLevelChange(skill.id, value)}>
                             <SelectTrigger className="w-[180px]">
                                 <SelectValue placeholder="Level" />

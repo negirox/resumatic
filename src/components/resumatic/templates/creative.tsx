@@ -26,7 +26,7 @@ export default function CreativeTemplate({ data }: { data: ResumeData }) {
                     {personalInfo.email && <span className="flex items-center gap-2"><Mail size={14} />{personalInfo.email}</span>}
                     {personalInfo.phone && <span className="flex items-center gap-2"><Phone size={14} />{personalInfo.phone}</span>}
                     {personalInfo.address && <span className="flex items-center gap-2"><Home size={14} />{personalInfo.address}</span>}
-                    {personalInfo.website && <a href={personalInfo.website} className="flex items-center gap-2 hover:underline" style={{color: accentColor}}><Globe size={14} />{personalInfo.website}</a>}
+                    {personalInfo.website && <a href={`//${personalInfo.website}`} className="flex items-center gap-2 hover:underline" style={{color: accentColor}}><Globe size={14} />{personalInfo.website}</a>}
                 </div>
             </header>
             
@@ -43,7 +43,7 @@ export default function CreativeTemplate({ data }: { data: ResumeData }) {
                                 <div className="absolute -left-[21px] top-1 w-4 h-4 bg-white border-2 rounded-full" style={{borderColor: accentColor}}></div>
                                 <h4 className="font-bold text-lg">{exp.position} at <span style={{color: accentColor}}>{exp.company}</span></h4>
                                 <p className="text-gray-500 text-xs mb-1">{exp.startDate} - {exp.endDate}</p>
-                                <ul className="list-disc list-inside mt-2 space-y-1 text-xs text-gray-600">
+                                <ul className="list-disc pl-5 mt-2 space-y-1 text-xs text-gray-600">
                                     {exp.description.split('\n').map((line, i) => line && <li key={i}>{line.replace(/^- /, '')}</li>)}
                                 </ul>
                             </div>
@@ -98,7 +98,7 @@ export default function CreativeTemplate({ data }: { data: ResumeData }) {
                         {projects.map(proj => (
                             <div key={proj.id} className="bg-white p-4 rounded-lg shadow-md hover:shadow-lg transition-shadow">
                                 <h4 className="font-bold">{proj.name}</h4>
-                                {proj.url && <a href={proj.url} className="hover:underline text-xs break-all" style={{color: accentColor}}>{proj.url}</a>}
+                                {proj.url && <a href={`//${proj.url}`} className="hover:underline text-xs break-all" style={{color: accentColor}}>{proj.url}</a>}
                                 <p className="text-xs mt-2">{proj.description}</p>
                             </div>
                         ))}

@@ -24,6 +24,7 @@ export default function ResumePreview() {
   const resumeStyles = {
     '--accent-color': resumeData.styles.accentColor,
     '--font-family': resumeData.styles.fontFamily,
+    'height' : 'auto'
   } as React.CSSProperties;
 
   return (

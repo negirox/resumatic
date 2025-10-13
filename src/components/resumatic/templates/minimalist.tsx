@@ -48,7 +48,7 @@ export default function MinimalistTemplate({ data }: { data: ResumeData }) {
                                     <div key={proj.id}>
                                          <div className="flex items-baseline gap-2">
                                             <h4 className="font-normal text-base">{proj.name}</h4>
-                                            {proj.url && <a href={proj.url} className="hover:underline text-xs" style={{color: accentColor}}>{proj.url}</a>}
+                                            {proj.url && <a href={`//${proj.url}`} className="hover:underline text-xs" style={{color: accentColor}}>{proj.url}</a>}
                                         </div>
                                         <p className="text-xs mt-1 text-gray-500">{proj.description}</p>
                                     </div>
@@ -77,7 +77,7 @@ export default function MinimalistTemplate({ data }: { data: ResumeData }) {
                                 {personalInfo.email && <p>{personalInfo.email}</p>}
                                 {personalInfo.phone && <p>{personalInfo.phone}</p>}
                                 {personalInfo.address && <p>{personalInfo.address}</p>}
-                                {personalInfo.website && <p><a href={personalInfo.website} className="hover:underline" style={{color: accentColor}}>{personalInfo.website}</a></p>}
+                                {personalInfo.website && <p><a href={`//${personalInfo.website}`} className="hover:underline" style={{color: accentColor}}>{personalInfo.website}</a></p>}
                             </div>
                         </div>
 

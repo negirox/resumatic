@@ -77,7 +77,7 @@ export default function ProfessionalTemplate({ data }: { data: ResumeData }) {
                             <div key={proj.id} className="text-sm">
                                  <div className="flex justify-between items-baseline">
                                     <h4 className="font-bold">{proj.name}</h4>
-                                    {proj.url && <a href={proj.url} className="hover:underline text-xs" style={{color: accentColor}}>{proj.url}</a>}
+                                    {proj.url && <a href={`//${proj.url}`} className="hover:underline text-xs" style={{color: accentColor}}>{proj.url}</a>}
                                 </div>
                                 <p className="text-xs">{proj.description}</p>
                             </div>
