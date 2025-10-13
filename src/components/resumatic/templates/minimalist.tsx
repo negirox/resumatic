@@ -20,7 +20,7 @@ export default function MinimalistTemplate({ data }: { data: ResumeData }) {
                 <div className="grid grid-cols-3 gap-10">
                     {/* Main Column */}
                     <div className="col-span-2">
-                        {experience.length > 0 && <div>
+                        {experience?.length > 0 && <div>
                             <SectionTitle>Experience</SectionTitle>
                             <div className="space-y-5">
                                 {experience.map(exp => (
@@ -38,7 +38,7 @@ export default function MinimalistTemplate({ data }: { data: ResumeData }) {
                             </div>
                         </div>}
 
-                         {projects.length > 0 && <div>
+                         {projects?.length > 0 && <div>
                             <SectionTitle>Projects</SectionTitle>
                             <div className="space-y-4">
                                 {projects.map(proj => (
@@ -52,7 +52,7 @@ export default function MinimalistTemplate({ data }: { data: ResumeData }) {
                                 ))}
                             </div>
                         </div>}
-                        {certifications.length > 0 && <div>
+                        {certifications?.length > 0 && <div>
                             <SectionTitle>Certifications & Awards</SectionTitle>
                             <div className="space-y-3">
                                 {certifications.map(cert => (
@@ -78,7 +78,7 @@ export default function MinimalistTemplate({ data }: { data: ResumeData }) {
                             </div>
                         </div>
 
-                        {education.length > 0 && <div>
+                        {education?.length > 0 && <div>
                             <SectionTitle>Education</SectionTitle>
                             <div className="space-y-3">
                                 {education.map(edu => (
@@ -92,7 +92,7 @@ export default function MinimalistTemplate({ data }: { data: ResumeData }) {
                             </div>
                         </div>}
 
-                        {skills.length > 0 && <div>
+                        {skills?.length > 0 && <div>
                             <SectionTitle>Skills</SectionTitle>
                             <div className="space-y-1 text-xs">
                                 {skills.map(skill => <p key={skill.id}>{skill.name}</p>)}

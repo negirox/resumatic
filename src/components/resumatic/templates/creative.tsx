@@ -32,7 +32,7 @@ export default function CreativeTemplate({ data }: { data: ResumeData }) {
                     <p className="text-center text-base italic leading-relaxed bg-teal-100/50 p-4 rounded-lg">{personalInfo.summary}</p>
                 </div>}
 
-                {experience.length > 0 && <div>
+                {experience?.length > 0 && <div>
                     <SectionTitle icon={<Zap className="text-teal-500" />}>Experience</SectionTitle>
                     <div className="space-y-4 border-l-2 border-teal-300 pl-4">
                         {experience.map(exp => (
@@ -49,7 +49,7 @@ export default function CreativeTemplate({ data }: { data: ResumeData }) {
                 </div>}
 
                 <div className="grid grid-cols-2 gap-8">
-                    {education.length > 0 && <div>
+                    {education?.length > 0 && <div>
                         <SectionTitle icon={<Star className="text-amber-500" />}>Education</SectionTitle>
                         <div className="space-y-3">
                             {education.map(edu => (
@@ -63,7 +63,7 @@ export default function CreativeTemplate({ data }: { data: ResumeData }) {
                         </div>
                     </div>}
 
-                    {skills.length > 0 && <div>
+                    {skills?.length > 0 && <div>
                         <SectionTitle icon={<Rocket className="text-indigo-500" />}>Skills</SectionTitle>
                         <div className="flex flex-wrap gap-2">
                             {skills.map(skill => (
@@ -75,7 +75,7 @@ export default function CreativeTemplate({ data }: { data: ResumeData }) {
                     </div>}
                 </div>
 
-                {certifications.length > 0 && <div>
+                {certifications?.length > 0 && <div>
                     <SectionTitle icon={<Award className="text-emerald-500" />}>Certifications & Awards</SectionTitle>
                     <div className="space-y-3">
                         {certifications.map(cert => (
@@ -89,7 +89,7 @@ export default function CreativeTemplate({ data }: { data: ResumeData }) {
                 </div>}
 
 
-                {projects.length > 0 && <div>
+                {projects?.length > 0 && <div>
                     <SectionTitle icon={<Rocket className="text-rose-500" />}>Projects</SectionTitle>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         {projects.map(proj => (

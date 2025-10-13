@@ -26,14 +26,14 @@ export default function ModernTemplate({ data }: { data: ResumeData }) {
                     </div>
                 </div>
 
-                {skills.length > 0 && <div className="mt-6">
+                {skills?.length > 0 && <div className="mt-6">
                     <h2 className="text-base font-semibold text-blue-800 uppercase tracking-wider mb-2">Skills</h2>
                     <ul className="space-y-1 text-xs list-disc list-inside">
                         {skills.map(skill => <li key={skill.id}>{skill.name} <span className="text-gray-500">({skill.level})</span></li>)}
                     </ul>
                 </div>}
 
-                {education.length > 0 && <div className="mt-6">
+                {education?.length > 0 && <div className="mt-6">
                     <h2 className="text-base font-semibold text-blue-800 uppercase tracking-wider mb-2">Education</h2>
                     {education.map((edu, index) => (
                         <div key={edu.id} className="text-xs">
@@ -45,7 +45,7 @@ export default function ModernTemplate({ data }: { data: ResumeData }) {
                         </div>
                     ))}
                 </div>}
-                 {certifications.length > 0 && <div className="mt-6">
+                 {certifications?.length > 0 && <div className="mt-6">
                     <h2 className="text-base font-semibold text-blue-800 uppercase tracking-wider mb-2">Certifications</h2>
                     {certifications.map((cert, index) => (
                         <div key={cert.id} className="text-xs">
@@ -65,7 +65,7 @@ export default function ModernTemplate({ data }: { data: ResumeData }) {
                     <p className="text-xs leading-relaxed">{personalInfo.summary}</p>
                 </div>}
 
-                {experience.length > 0 && <div>
+                {experience?.length > 0 && <div>
                     <SectionTitle>Experience</SectionTitle>
                     <div className="space-y-3">
                         {experience.map(exp => (
@@ -83,7 +83,7 @@ export default function ModernTemplate({ data }: { data: ResumeData }) {
                     </div>
                 </div>}
                 
-                {projects.length > 0 && <div>
+                {projects?.length > 0 && <div>
                     <SectionTitle>Projects</SectionTitle>
                     <div className="space-y-3">
                         {projects.map(proj => (

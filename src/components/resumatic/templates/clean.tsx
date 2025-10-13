@@ -26,7 +26,7 @@ export default function CleanTemplate({ data }: { data: ResumeData }) {
                     <p className="leading-relaxed text-base">{personalInfo.summary}</p>
                 </div>}
 
-                {experience.length > 0 && <div>
+                {experience?.length > 0 && <div>
                     <SectionTitle>Experience</SectionTitle>
                     <div className="space-y-4">
                         {experience.map(exp => (
@@ -44,7 +44,7 @@ export default function CleanTemplate({ data }: { data: ResumeData }) {
                     </div>
                 </div>}
 
-                {education.length > 0 && <div>
+                {education?.length > 0 && <div>
                     <SectionTitle>Education</SectionTitle>
                     <div className="space-y-2">
                         {education.map(edu => (
@@ -59,14 +59,14 @@ export default function CleanTemplate({ data }: { data: ResumeData }) {
                     </div>
                 </div>}
 
-                {skills.length > 0 && <div>
+                {skills?.length > 0 && <div>
                     <SectionTitle>Skills</SectionTitle>
                     <div className="flex flex-wrap gap-2">
                         {skills.map(skill => <span key={skill.id} className="text-sm">{skill.name}</span>).reduce((prev, curr) => [prev, ' • ', curr] as any)}
                     </div>
                 </div>}
 
-                {projects.length > 0 && <div>
+                {projects?.length > 0 && <div>
                     <SectionTitle>Projects</SectionTitle>
                     <div className="space-y-3">
                         {projects.map(proj => (
@@ -81,7 +81,7 @@ export default function CleanTemplate({ data }: { data: ResumeData }) {
                     </div>
                 </div>}
                 
-                {certifications.length > 0 && <div>
+                {certifications?.length > 0 && <div>
                     <SectionTitle>Certifications & Awards</SectionTitle>
                      <div className="space-y-2">
                         {certifications.map(cert => (
