@@ -3,7 +3,8 @@
 import { useContext, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Download, Save, Menu, Loader2 } from 'lucide-react';
+import { Download, Save, Menu, Loader2, Link as LinkIcon } from 'lucide-react';
+import Link from 'next/link';
 import { ResumeContext } from '@/contexts/resume-context';
 import type { Template } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
@@ -12,6 +13,7 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
+  DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
@@ -115,7 +117,14 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-40 flex items-center justify-between h-16 px-4 md:px-8 bg-background/80 backdrop-blur-sm border-b">
-      <h1 className="text-2xl font-headline font-bold text-primary">Resumatic</h1>
+      <Link href="/">
+        <h1 className="text-2xl font-headline font-bold text-primary">Resumatic</h1>
+      </Link>
+      <nav className="hidden md:flex items-center gap-4 text-sm font-medium text-muted-foreground">
+        <Link href="/about" className="hover:text-primary">About</Link>
+        <Link href="/privacy" className="hover:text-primary">Privacy</Link>
+        <Link href="/contact" className="hover:text-primary">Contact</Link>
+      </nav>
       <div className="hidden md:flex items-center gap-2 md:gap-4">
         <div className="flex items-center gap-2">
             <span className="text-sm font-medium text-muted-foreground">Template:</span>
@@ -179,6 +188,16 @@ export default function Header() {
             <DropdownMenuItem onClick={handleExportDocx} disabled={isExportingDocx}>
                 {isExportingDocx ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Download className="mr-2 h-4 w-4" />}
                 Export DOCX
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem asChild>
+              <Link href="/about"><LinkIcon className="mr-2" />About</Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <Link href="/privacy"><LinkIcon className="mr-2" />Privacy</Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <Link href="/contact"><LinkIcon className="mr-2" />Contact</Link>
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
