@@ -3,7 +3,7 @@
 import { useContext, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Download, Save, Menu, Loader2, Link as LinkIcon, Edit } from 'lucide-react';
+import { Download, Save, Menu, Loader2, Link as LinkIcon, Edit, Pointer } from 'lucide-react';
 import Link from 'next/link';
 import { ResumeContext, ResumeProvider } from '@/contexts/resume-context';
 import type { Template } from '@/lib/types';
@@ -122,9 +122,9 @@ export default function Header() {
         return (
             <>
                  <nav className="hidden md:flex items-center gap-4 text-sm font-medium text-muted-foreground">
-                    <Link href="/about" className="hover:text-primary">About</Link>
-                    <Link href="/privacy" className="hover:text-primary">Privacy</Link>
-                    <Link href="/contact" className="hover:text-primary">Contact</Link>
+                    <Link href="/about" className="hover:text-primary flex items-center gap-1"><Pointer className="h-4 w-4"/>About</Link>
+                    <Link href="/privacy" className="hover:text-primary flex items-center gap-1"><Pointer className="h-4 w-4"/>Privacy</Link>
+                    <Link href="/contact" className="hover:text-primary flex items-center gap-1"><Pointer className="h-4 w-4"/>Contact</Link>
                 </nav>
                 <div className="hidden md:flex items-center gap-2 md:gap-4">
                     {isBuildPage ? (
@@ -209,13 +209,13 @@ export default function Header() {
                         )}
                         <DropdownMenuSeparator />
                         <DropdownMenuItem asChild>
-                        <Link href="/about"><LinkIcon className="mr-2 h-4 w-4" />About</Link>
+                        <Link href="/about"><Pointer className="mr-2 h-4 w-4" />About</Link>
                         </DropdownMenuItem>
                         <DropdownMenuItem asChild>
-                        <Link href="/privacy"><LinkIcon className="mr-2 h-4 w-4" />Privacy</Link>
+                        <Link href="/privacy"><Pointer className="mr-2 h-4 w-4" />Privacy</Link>
                         </DropdownMenuItem>
                         <DropdownMenuItem asChild>
-                        <Link href="/contact"><LinkIcon className="mr-2 h-4 w-4" />Contact</Link>
+                        <Link href="/contact"><Pointer className="mr-2 h-4 w-4" />Contact</Link>
                         </DropdownMenuItem>
                     </DropdownMenuContent>
                     </DropdownMenu>
