@@ -2,6 +2,13 @@ import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Footer from '@/components/resumatic/footer';
 import { Button } from '@/components/ui/button';
+import { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Contact Us',
+  description: 'Get in touch with the Resumatic team. We welcome your questions, feedback, and suggestions about our free online resume builder.',
+};
+
 
 export default function ContactPage() {
   return (

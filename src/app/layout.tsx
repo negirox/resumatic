@@ -5,8 +5,48 @@ import { ThemeProvider } from '@/components/theme-provider';
 import Header from '@/components/resumatic/header';
 
 export const metadata: Metadata = {
-  title: 'Resumatic',
-  description: 'Build your professional resume with ease.',
+  title: {
+    default: 'Resumatic: Free Online Resume Builder',
+    template: '%s | Resumatic',
+  },
+  description: 'Create a professional resume in minutes with Resumatic, a free and easy-to-use online resume builder. Choose from modern templates, customize styles, and export as PDF or DOCX.',
+  keywords: ['resume builder', 'free resume maker', 'online resume', 'professional resume', 'cv maker', 'Resumatic'],
+  authors: [{ name: 'Mukesh Singh Negi', url: 'https://github.com/negirox' }],
+  creator: 'Mukesh Singh Negi',
+  publisher: 'Resumatic',
+  openGraph: {
+    title: 'Resumatic: Free Online Resume Builder',
+    description: 'Build a standout resume for free. Choose a template, fill in your details, and download your professional resume.',
+    url: 'https://www.resumatic.app',
+    siteName: 'Resumatic',
+    images: [
+      {
+        url: 'https://www.resumatic.app/og-image.png', // It's good practice to have an OG image
+        width: 1200,
+        height: 630,
+      },
+    ],
+    locale: 'en_US',
+    type: 'website',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Resumatic: Free Online Resume Builder',
+    description: 'Create your professional resume in minutes with multiple templates and easy export options.',
+    // creator: '@yourtwitterhandle', // Add your Twitter handle if you have one
+    images: ['https://www.resumatic.app/og-image.png'],
+  },
 };
 
 export default function RootLayout({

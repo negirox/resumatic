@@ -1,6 +1,12 @@
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Footer from '@/components/resumatic/footer';
+import { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Privacy Policy',
+  description: 'Read the Privacy Policy for Resumatic. We are committed to protecting your data, which is stored locally in your browser and never sent to our servers.',
+};
 
 export default function PrivacyPage() {
   return (

@@ -2,6 +2,13 @@
 import Link from 'next/link';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import Footer from '@/components/resumatic/footer';
+import { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'About Resumatic',
+  description: 'Learn about the story and mission behind Resumatic, a free online resume builder dedicated to helping job seekers create professional resumes with ease.',
+};
+
 
 export default function AboutPage() {
   return (
