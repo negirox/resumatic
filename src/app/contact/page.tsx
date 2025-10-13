@@ -22,7 +22,7 @@ export default function ContactPage() {
               </p>
               <div className="text-center my-4">
                 <Button asChild variant="link" className="text-lg text-primary">
-                  <a href="mailto:support@resumatic.app">support@resumatic.app</a>
+                  <a href="mailto:mukeshsingh.negi07@gmail.com">mukeshsingh.negi07@gmail.com</a>
                 </Button>
               </div>
               <p>
