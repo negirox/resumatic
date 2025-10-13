@@ -21,15 +21,27 @@ export default function ResumePreview() {
   const { resumeData, template } = useContext(ResumeContext);
   const SelectedTemplate = templates[template];
 
+  const resumeStyles = {
+    '--accent-color': resumeData.styles.accentColor,
+    '--font-family': resumeData.styles.fontFamily,
+  } as React.CSSProperties;
+
   return (
     <Card className="shadow-lg">
-        <CardContent className="p-2 md:p-4">
-            <div id="resume-preview" className="w-full aspect-[8.5/11] overflow-auto bg-gray-100">
-              <div id="resume-content" className="w-[816px] h-[1056px] bg-white text-black shadow-2xl mx-auto">
-                  {SelectedTemplate && <SelectedTemplate data={resumeData} />}
-              </div>
-            </div>
-        </CardContent>
+      <CardContent className="p-2 md:p-4">
+        <div
+          id="resume-preview"
+          className="w-full aspect-[8.5/11] overflow-auto bg-gray-100"
+        >
+          <div
+            id="resume-content"
+            className="w-[816px] h-[1056px] bg-white text-black shadow-2xl mx-auto"
+            style={resumeStyles}
+          >
+            {SelectedTemplate && <SelectedTemplate data={resumeData} />}
+          </div>
+        </div>
+      </CardContent>
     </Card>
   );
 }

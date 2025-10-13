@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { createContext, useReducer, useEffect } from 'react';
-import type { ResumeContextProps, ResumeState, Action, Template } from '@/lib/types';
+import type { ResumeContextProps, ResumeState, Action } from '@/lib/types';
 import { initialResumeData } from '@/lib/initial-resume-data';
 
 const initialState: ResumeState = {
@@ -13,7 +13,7 @@ const initialState: ResumeState = {
 function resumeReducer(state: ResumeState, action: Action): ResumeState {
   switch (action.type) {
     case 'SET_STATE':
-      return action.payload;
+      return { ...state, ...action.payload };
     case 'SET_TEMPLATE':
       return { ...state, template: action.payload };
     case 'UPDATE_PERSONAL_INFO':
@@ -48,6 +48,8 @@ function resumeReducer(state: ResumeState, action: Action): ResumeState {
       return { ...state, resumeData: { ...state.resumeData, certifications: state.resumeData.certifications.filter(cert => cert.id !== action.payload.id) } };
     case 'UPDATE_CERTIFICATION':
       return { ...state, resumeData: { ...state.resumeData, certifications: state.resumeData.certifications.map(cert => cert.id === action.payload.id ? { ...cert, ...action.payload.data } : cert) } };
+    case 'UPDATE_STYLES':
+        return { ...state, resumeData: { ...state.resumeData, styles: { ...state.resumeData.styles, ...action.payload } } };
     default:
       return state;
   }
@@ -63,6 +65,10 @@ export function ResumeProvider({ children }: { children: ReactNode }) {
     if (savedState) {
       try {
         const parsedState = JSON.parse(savedState);
+        // Ensure styles object exists
+        if (!parsedState.resumeData.styles) {
+            parsedState.resumeData.styles = initialResumeData.styles;
+        }
         dispatch({ type: 'SET_STATE', payload: parsedState });
       } catch (e) {
         console.error("Failed to parse saved state:", e);

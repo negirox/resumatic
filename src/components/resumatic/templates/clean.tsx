@@ -7,12 +7,15 @@ const SectionTitle = ({ children }: { children: React.ReactNode }) => (
 );
 
 export default function CleanTemplate({ data }: { data: ResumeData }) {
-    const { personalInfo, experience, education, skills, projects, certifications } = data;
+    const { personalInfo, experience, education, skills, projects, certifications, styles } = data;
     
+    const accentColor = styles.accentColor;
+    const fontFamily = styles.fontFamily;
+
     return (
-        <div className="w-full h-full bg-white text-gray-700 p-10 font-sans text-sm">
+        <div className="w-full h-full bg-white text-gray-700 p-10 text-sm" style={{fontFamily}}>
             <header className="mb-8">
-                <h1 className="text-5xl font-light tracking-wider">{personalInfo.name}</h1>
+                <h1 className="text-5xl font-light tracking-wider" style={{color: accentColor}}>{personalInfo.name}</h1>
                 <div className="flex items-center gap-x-6 gap-y-1 text-xs text-gray-500 mt-3 flex-wrap">
                     {personalInfo.email && <span className="flex items-center gap-2"><Mail size={14} />{personalInfo.email}</span>}
                     {personalInfo.phone && <span className="flex items-center gap-2"><Phone size={14} />{personalInfo.phone}</span>}
@@ -73,7 +76,7 @@ export default function CleanTemplate({ data }: { data: ResumeData }) {
                             <div key={proj.id}>
                                  <div className="flex items-baseline gap-2">
                                     <h4 className="font-semibold text-base">{proj.name}</h4>
-                                    {proj.url && <a href={proj.url} className="text-blue-600 hover:underline text-xs">{proj.url}</a>}
+                                    {proj.url && <a href={proj.url} className="hover:underline text-xs" style={{color: accentColor}}>{proj.url}</a>}
                                 </div>
                                 <p className="text-xs mt-1">{proj.description}</p>
                             </div>

@@ -3,13 +3,14 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
-import { User, GraduationCap, Briefcase, Lightbulb, FolderKanban, Award } from 'lucide-react';
+import { User, GraduationCap, Briefcase, Lightbulb, FolderKanban, Award, Palette } from 'lucide-react';
 import PersonalInfoForm from './form-sections/personal-info-form';
 import EducationForm from './form-sections/education-form';
 import ExperienceForm from './form-sections/experience-form';
 import SkillsForm from './form-sections/skills-form';
 import ProjectsForm from './form-sections/projects-form';
 import CertificationsForm from './form-sections/certifications-form';
+import ThemeForm from './form-sections/theme-form';
 
 const formTabs = [
     { value: 'personal', label: 'Personal Info', icon: User },
@@ -18,6 +19,7 @@ const formTabs = [
     { value: 'skills', label: 'Skills', icon: Lightbulb },
     { value: 'projects', label: 'Projects', icon: FolderKanban },
     { value: 'certifications', label: 'Certifications', icon: Award },
+    { value: 'theme', label: 'Theme', icon: Palette },
 ]
 
 export default function ResumeForm() {
@@ -47,6 +49,7 @@ export default function ResumeForm() {
           <TabsContent value="skills"><SkillsForm /></TabsContent>
           <TabsContent value="projects"><ProjectsForm /></TabsContent>
           <TabsContent value="certifications"><CertificationsForm /></TabsContent>
+          <TabsContent value="theme"><ThemeForm /></TabsContent>
         </Tabs>
       </CardContent>
     </Card>

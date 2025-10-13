@@ -10,20 +10,23 @@ const SectionTitle = ({ icon, children }: { icon: React.ReactNode, children: Rea
 );
 
 export default function CreativeTemplate({ data }: { data: ResumeData }) {
-    const { personalInfo, experience, education, skills, projects, certifications } = data;
+    const { personalInfo, experience, education, skills, projects, certifications, styles } = data;
     
+    const accentColor = styles.accentColor;
+    const fontFamily = styles.fontFamily;
+
     return (
-        <div className="w-full h-full bg-slate-50 text-gray-800 p-8 font-sans flex flex-col text-sm">
+        <div className="w-full h-full bg-slate-50 text-gray-800 p-8 flex flex-col text-sm" style={{fontFamily}}>
             <header className="text-center mb-8 relative">
-                <div className="w-24 h-24 rounded-full bg-teal-400 mx-auto mb-4 flex items-center justify-center">
+                <div className="w-24 h-24 rounded-full mx-auto mb-4 flex items-center justify-center" style={{backgroundColor: accentColor}}>
                     <span className="text-4xl font-bold text-white">{personalInfo.name.charAt(0)}</span>
                 </div>
-                <h1 className="text-4xl font-extrabold text-teal-600 tracking-tighter">{personalInfo.name}</h1>
+                <h1 className="text-4xl font-extrabold tracking-tighter" style={{color: accentColor}}>{personalInfo.name}</h1>
                 <div className="flex justify-center items-center gap-x-4 gap-y-1 text-xs text-gray-500 mt-3 flex-wrap">
                     {personalInfo.email && <span className="flex items-center gap-2"><Mail size={14} />{personalInfo.email}</span>}
                     {personalInfo.phone && <span className="flex items-center gap-2"><Phone size={14} />{personalInfo.phone}</span>}
                     {personalInfo.address && <span className="flex items-center gap-2"><Home size={14} />{personalInfo.address}</span>}
-                    {personalInfo.website && <a href={personalInfo.website} className="flex items-center gap-2 text-teal-600 hover:underline"><Globe size={14} />{personalInfo.website}</a>}
+                    {personalInfo.website && <a href={personalInfo.website} className="flex items-center gap-2 hover:underline" style={{color: accentColor}}><Globe size={14} />{personalInfo.website}</a>}
                 </div>
             </header>
             
@@ -33,12 +36,12 @@ export default function CreativeTemplate({ data }: { data: ResumeData }) {
                 </div>}
 
                 {experience?.length > 0 && <div>
-                    <SectionTitle icon={<Zap className="text-teal-500" />}>Experience</SectionTitle>
-                    <div className="space-y-4 border-l-2 border-teal-300 pl-4">
+                    <SectionTitle icon={<Zap style={{color: accentColor}} />}>Experience</SectionTitle>
+                    <div className="space-y-4 border-l-2 pl-4" style={{borderColor: accentColor}}>
                         {experience.map(exp => (
                             <div key={exp.id} className="relative">
-                                <div className="absolute -left-[21px] top-1 w-4 h-4 bg-white border-2 border-teal-300 rounded-full"></div>
-                                <h4 className="font-bold text-lg">{exp.position} at <span className="text-teal-600">{exp.company}</span></h4>
+                                <div className="absolute -left-[21px] top-1 w-4 h-4 bg-white border-2 rounded-full" style={{borderColor: accentColor}}></div>
+                                <h4 className="font-bold text-lg">{exp.position} at <span style={{color: accentColor}}>{exp.company}</span></h4>
                                 <p className="text-gray-500 text-xs mb-1">{exp.startDate} - {exp.endDate}</p>
                                 <ul className="list-disc list-inside mt-2 space-y-1 text-xs text-gray-600">
                                     {exp.description.split('\n').map((line, i) => line && <li key={i}>{line.replace(/^- /, '')}</li>)}
@@ -95,7 +98,7 @@ export default function CreativeTemplate({ data }: { data: ResumeData }) {
                         {projects.map(proj => (
                             <div key={proj.id} className="bg-white p-4 rounded-lg shadow-md hover:shadow-lg transition-shadow">
                                 <h4 className="font-bold">{proj.name}</h4>
-                                {proj.url && <a href={proj.url} className="text-teal-600 hover:underline text-xs break-all">{proj.url}</a>}
+                                {proj.url && <a href={proj.url} className="hover:underline text-xs break-all" style={{color: accentColor}}>{proj.url}</a>}
                                 <p className="text-xs mt-2">{proj.description}</p>
                             </div>
                         ))}

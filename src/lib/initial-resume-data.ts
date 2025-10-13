@@ -61,4 +61,8 @@ export const initialResumeData: ResumeData = {
       date: '2021-08',
     },
   ],
+  styles: {
+    accentColor: 'hsl(221, 68%, 32%)',
+    fontFamily: 'Inter',
+  }
 };

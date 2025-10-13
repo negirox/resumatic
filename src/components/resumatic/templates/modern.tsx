@@ -3,21 +3,25 @@ import type { ResumeData } from '@/lib/types';
 import { Mail, Phone, Home, Globe } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 
-const SectionTitle = ({ children }: { children: React.ReactNode }) => (
-    <h3 className="text-lg font-bold text-blue-900 border-b-2 border-blue-200 pb-1 mb-2">{children}</h3>
+const SectionTitle = ({ children, color }: { children: React.ReactNode, color: string }) => (
+    <h3 className="text-lg font-bold pb-1 mb-2" style={{color: color, borderBottomColor: color}}>
+        <span style={{borderBottom: `2px solid ${color}`}}>{children}</span>
+    </h3>
 );
 
 export default function ModernTemplate({ data }: { data: ResumeData }) {
-    const { personalInfo, experience, education, skills, projects, certifications } = data;
+    const { personalInfo, experience, education, skills, projects, certifications, styles } = data;
+    const accentColor = styles.accentColor;
+    const fontFamily = styles.fontFamily;
     
     return (
-        <div className="w-full h-full bg-white text-gray-800 font-sans flex text-sm">
+        <div className="w-full h-full bg-white text-gray-800 flex text-sm" style={{fontFamily}}>
             {/* Left Column */}
-            <div className="w-1/3 bg-blue-50 p-6">
-                <h1 className="text-3xl font-bold text-blue-900 leading-tight">{personalInfo.name}</h1>
+            <div className="w-1/3 p-6" style={{backgroundColor: 'hsl(from var(--accent-color) h s 97%)'}}>
+                <h1 className="text-3xl font-bold leading-tight" style={{color: accentColor}}>{personalInfo.name}</h1>
                 
                 <div className="mt-6">
-                    <h2 className="text-base font-semibold text-blue-800 uppercase tracking-wider mb-2">Contact</h2>
+                    <h2 className="text-base font-semibold uppercase tracking-wider mb-2" style={{color: accentColor}}>Contact</h2>
                     <div className="space-y-2 text-xs">
                         {personalInfo.email && <p className="flex items-center gap-2"><Mail size={12} /><span>{personalInfo.email}</span></p>}
                         {personalInfo.phone && <p className="flex items-center gap-2"><Phone size={12} /><span>{personalInfo.phone}</span></p>}
@@ -27,32 +31,32 @@ export default function ModernTemplate({ data }: { data: ResumeData }) {
                 </div>
 
                 {skills?.length > 0 && <div className="mt-6">
-                    <h2 className="text-base font-semibold text-blue-800 uppercase tracking-wider mb-2">Skills</h2>
+                    <h2 className="text-base font-semibold uppercase tracking-wider mb-2" style={{color: accentColor}}>Skills</h2>
                     <ul className="space-y-1 text-xs list-disc list-inside">
                         {skills.map(skill => <li key={skill.id}>{skill.name} <span className="text-gray-500">({skill.level})</span></li>)}
                     </ul>
                 </div>}
 
                 {education?.length > 0 && <div className="mt-6">
-                    <h2 className="text-base font-semibold text-blue-800 uppercase tracking-wider mb-2">Education</h2>
+                    <h2 className="text-base font-semibold uppercase tracking-wider mb-2" style={{color: accentColor}}>Education</h2>
                     {education.map((edu, index) => (
                         <div key={edu.id} className="text-xs">
                             <p className="font-bold">{edu.institution}</p>
                             <p>{edu.degree}</p>
                             <p className="italic">{edu.fieldOfStudy}</p>
                             <p className="text-gray-500">{edu.startDate} - {edu.endDate}</p>
-                            {index < education.length - 1 && <Separator className="my-2 bg-blue-200" />}
+                            {index < education.length - 1 && <Separator className="my-2" style={{backgroundColor: 'hsl(from var(--accent-color) h s 80%)'}} />}
                         </div>
                     ))}
                 </div>}
                  {certifications?.length > 0 && <div className="mt-6">
-                    <h2 className="text-base font-semibold text-blue-800 uppercase tracking-wider mb-2">Certifications</h2>
+                    <h2 className="text-base font-semibold uppercase tracking-wider mb-2" style={{color: accentColor}}>Certifications</h2>
                     {certifications.map((cert, index) => (
                         <div key={cert.id} className="text-xs">
                             <p className="font-bold">{cert.name}</p>
                             <p>{cert.issuer}</p>
                             <p className="text-gray-500">{cert.date}</p>
-                            {index < certifications.length - 1 && <Separator className="my-2 bg-blue-200" />}
+                            {index < certifications.length - 1 && <Separator className="my-2" style={{backgroundColor: 'hsl(from var(--accent-color) h s 80%)'}} />}
                         </div>
                     ))}
                 </div>}
@@ -61,12 +65,12 @@ export default function ModernTemplate({ data }: { data: ResumeData }) {
             {/* Right Column */}
             <div className="w-2/3 p-6 space-y-4">
                 {personalInfo.summary && <div>
-                    <SectionTitle>Summary</SectionTitle>
+                    <SectionTitle color={accentColor}>Summary</SectionTitle>
                     <p className="text-xs leading-relaxed">{personalInfo.summary}</p>
                 </div>}
 
                 {experience?.length > 0 && <div>
-                    <SectionTitle>Experience</SectionTitle>
+                    <SectionTitle color={accentColor}>Experience</SectionTitle>
                     <div className="space-y-3">
                         {experience.map(exp => (
                             <div key={exp.id} className="text-xs">
@@ -84,13 +88,13 @@ export default function ModernTemplate({ data }: { data: ResumeData }) {
                 </div>}
                 
                 {projects?.length > 0 && <div>
-                    <SectionTitle>Projects</SectionTitle>
+                    <SectionTitle color={accentColor}>Projects</SectionTitle>
                     <div className="space-y-3">
                         {projects.map(proj => (
                             <div key={proj.id} className="text-xs">
                                 <div className="flex justify-between items-baseline">
                                     <h4 className="font-bold">{proj.name}</h4>
-                                    {proj.url && <a href={proj.url} className="text-blue-600 hover:underline">{proj.url}</a>}
+                                    {proj.url && <a href={proj.url} className="hover:underline" style={{color: accentColor}}>{proj.url}</a>}
                                 </div>
                                 <p>{proj.description}</p>
                             </div>

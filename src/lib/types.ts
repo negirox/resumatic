@@ -45,6 +45,11 @@ export type Certification = {
   date: string;
 };
 
+export type ResumeStyles = {
+    accentColor: string;
+    fontFamily: string;
+}
+
 export type ResumeData = {
   personalInfo: PersonalInfo;
   education: Education[];
@@ -52,6 +57,7 @@ export type ResumeData = {
   skills: Skill[];
   projects: Project[];
   certifications: Certification[];
+  styles: ResumeStyles;
 };
 
 export type Template = 'modern' | 'professional' | 'clean' | 'creative' | 'minimalist';
@@ -74,7 +80,8 @@ export type Action =
   | { type: 'ADD_CERTIFICATION' }
   | { type: 'REMOVE_CERTIFICATION'; payload: { id: string } }
   | { type: 'UPDATE_CERTIFICATION'; payload: { id: string; data: Partial<Certification> } }
-  | { type: 'SET_TEMPLATE'; payload: Template };
+  | { type: 'SET_TEMPLATE'; payload: Template }
+  | { type: 'UPDATE_STYLES'; payload: Partial<ResumeStyles> };
 
 export interface ResumeState {
   resumeData: ResumeData;
