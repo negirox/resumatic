@@ -17,7 +17,7 @@ export default function ModernTemplate({ data }: { data: ResumeData }) {
     return (
         <div className="w-full h-full bg-white text-gray-800 flex text-sm" style={{fontFamily}}>
             {/* Left Column */}
-            <div className="w-1/3 p-6" style={{backgroundColor: 'hsl(from var(--accent-color) h s 97%)'}}>
+            <div className="w-1/3 p-6" style={{backgroundColor: 'hsl(var(--primary-light))'}}>
                 <h1 className="text-3xl font-bold leading-tight" style={{color: accentColor}}>{personalInfo.name}</h1>
                 
                 <div className="mt-6">

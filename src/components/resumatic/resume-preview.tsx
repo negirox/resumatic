@@ -22,7 +22,7 @@ export default function ResumePreview() {
   const SelectedTemplate = templates[template];
 
   const resumeStyles = {
-    '--accent-color': resumeData.styles.accentColor,
+    '--primary': resumeData.styles.accentColor,
     '--font-family': resumeData.styles.fontFamily,
     'height' : 'auto'
   } as React.CSSProperties;
