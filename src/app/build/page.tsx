@@ -2,20 +2,25 @@
 'use client';
 import ResumeForm from '@/components/resumatic/resume-form';
 import ResumePreview from '@/components/resumatic/resume-preview';
+import { ResumeProvider } from '@/contexts/resume-context';
+import Header from '@/components/resumatic/header';
 
 export default function ResumaticPage() {
   return (
-    <div className="flex flex-col min-h-screen bg-background">
-      <div className="flex-1 w-full max-w-screen-2xl mx-auto p-4 md:p-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-          <div className="w-full">
-            <ResumeForm />
-          </div>
-          <div className="w-full lg:sticky lg:top-24">
-            <ResumePreview />
+    <ResumeProvider>
+      <div className="flex flex-col min-h-screen bg-background">
+        <Header />
+        <div className="flex-1 w-full max-w-screen-2xl mx-auto p-4 md:p-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+            <div className="w-full">
+              <ResumeForm />
+            </div>
+            <div className="w-full lg:sticky lg:top-24">
+              <ResumePreview />
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </ResumeProvider>
   );
 }

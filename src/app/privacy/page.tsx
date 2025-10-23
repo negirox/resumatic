@@ -2,6 +2,7 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { ShieldCheck, ServerOff, Cookie, Users } from 'lucide-react';
 import type { Metadata } from 'next';
+import Header from '@/components/resumatic/header';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
@@ -34,6 +35,7 @@ const policyPoints = [
 export default function PrivacyPage() {
   return (
     <div className="flex flex-col min-h-screen bg-background">
+      <Header />
       <div className="container mx-auto px-4 md:px-6 py-12 md:py-24">
         <Card className="max-w-4xl mx-auto">
           <CardHeader className="text-center">

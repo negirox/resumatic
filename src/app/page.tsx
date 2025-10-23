@@ -4,6 +4,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import Link from 'next/link';
 import { FileText, Palette, Download, CheckCircle, Edit, Printer } from 'lucide-react';
 import Footer from '@/components/resumatic/footer';
+import Header from '@/components/resumatic/header';
 
 const features = [
   {
@@ -44,6 +45,7 @@ const howItWorks = [
 export default function HomePage() {
   return (
     <div className="flex flex-col min-h-screen bg-background">
+      <Header />
       {/* Hero Section */}
       <section className="w-full py-20 md:py-32 bg-muted/30">
         <div className="container mx-auto px-4 md:px-6 text-center">

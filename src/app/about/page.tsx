@@ -2,8 +2,8 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { Lightbulb, Users, Github } from 'lucide-react';
 import type { Metadata } from 'next';
+import Header from '@/components/resumatic/header';
 
 export const metadata: Metadata = {
   title: 'About Resumatic',
@@ -13,6 +13,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div className="flex flex-col min-h-screen bg-background">
+      <Header />
       <div className="container mx-auto px-4 md:px-6 py-12 md:py-24">
         <div className="max-w-4xl mx-auto">
           <Card className="mb-12">
