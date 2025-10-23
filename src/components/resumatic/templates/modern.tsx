@@ -4,8 +4,8 @@ import { Mail, Phone, Home, Globe } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 
 const SectionTitle = ({ children, color }: { children: React.ReactNode, color: string }) => (
-    <h3 className="text-lg font-bold pb-1 mb-2" style={{color: color, borderBottomColor: color}}>
-        <span style={{borderBottom: `2px solid ${color}`, paddingBottom: '2px'}}>{children}</span>
+    <h3 className="text-lg font-bold pb-1 mb-3 mt-4" style={{color: color, borderBottom: `2px solid ${color}`}}>
+        {children}
     </h3>
 );
 
