@@ -4,8 +4,8 @@ import { Mail, Phone, Home, Globe } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 
 const SectionTitle = ({ children, color }: { children: React.ReactNode, color: string }) => (
-    <h3 className="text-lg font-bold pb-1 mb-2" style={{color: color, borderBottomColor: color}}>
-        <span style={{borderBottom: `2px solid ${color}`}}>{children}</span>
+    <h3 className="text-lg font-bold pb-1 mb-3 mt-4" style={{color: color, borderBottom: `2px solid ${color}`}}>
+        {children}
     </h3>
 );
 
@@ -17,7 +17,7 @@ export default function ModernTemplate({ data }: { data: ResumeData }) {
     return (
         <div className="w-full h-full bg-white text-gray-800 flex text-sm" style={{fontFamily}}>
             {/* Left Column */}
-            <div className="w-1/3 p-6" style={{backgroundColor: 'hsl(from var(--accent-color) h s 97%)'}}>
+            <div className="w-1/3 p-6 bg-primary-light">
                 <h1 className="text-3xl font-bold leading-tight" style={{color: accentColor}}>{personalInfo.name}</h1>
                 
                 <div className="mt-6">
@@ -45,7 +45,7 @@ export default function ModernTemplate({ data }: { data: ResumeData }) {
                             <p>{edu.degree}</p>
                             <p className="italic">{edu.fieldOfStudy}</p>
                             <p className="text-gray-500">{edu.startDate} - {edu.endDate}</p>
-                            {index < education.length - 1 && <Separator className="my-2" style={{backgroundColor: 'hsl(from var(--accent-color) h s 80%)'}} />}
+                            {index < education.length - 1 && <Separator className="my-2" />}
                         </div>
                     ))}
                 </div>}
@@ -56,7 +56,7 @@ export default function ModernTemplate({ data }: { data: ResumeData }) {
                             <p className="font-bold">{cert.name}</p>
                             <p>{cert.issuer}</p>
                             <p className="text-gray-500">{cert.date}</p>
-                            {index < certifications.length - 1 && <Separator className="my-2" style={{backgroundColor: 'hsl(from var(--accent-color) h s 80%)'}} />}
+                            {index < certifications.length - 1 && <Separator className="my-2" />}
                         </div>
                     ))}
                 </div>}

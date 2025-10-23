@@ -12,6 +12,7 @@
     --popover-foreground: 221 39% 11%;
     --primary: 221 68% 32%;
     --primary-foreground: 210 40% 98%;
+    --primary-light: hsl(from var(--primary) h s 97%);
     --secondary: 205 60% 92%;
     --secondary-foreground: 221 39% 28%;
     --muted: 205 60% 92%;
@@ -48,6 +49,7 @@
     --popover-foreground: 210 40% 98%;
     --primary: 210 40% 98%;
     --primary-foreground: 221 68% 32%;
+    --primary-light: hsl(from var(--primary) h s 15%);
     --secondary: 217 33% 17%;
     --secondary-foreground: 210 40% 98%;
     --muted: 217 33% 17%;
