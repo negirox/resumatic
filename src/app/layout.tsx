@@ -3,7 +3,6 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { ThemeProvider } from '@/components/theme-provider';
 import Header from '@/components/resumatic/header';
-import { ResumeProvider } from '@/contexts/resume-context';
 
 export const metadata: Metadata = {
   title: {
@@ -79,7 +78,6 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <ResumeProvider>
             <div className="flex flex-col min-h-screen">
               <Header />
               <main className="flex-1">
@@ -87,7 +85,6 @@ export default function RootLayout({
               </main>
             </div>
             <Toaster />
-          </ResumeProvider>
         </ThemeProvider>
       </body>
     </html>
