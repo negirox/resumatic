@@ -2,8 +2,17 @@
 'use client';
 import ResumeForm from '@/components/resumatic/resume-form';
 import ResumePreview from '@/components/resumatic/resume-preview';
-import Footer from '@/components/resumatic/footer';
 import { ResumeProvider } from '@/contexts/resume-context';
+import type { Metadata } from 'next';
+
+// Note: Metadata in client components is not supported directly by Next.js for SEO.
+// It is better to set this in a server component or layout if possible.
+// This is here for organizational purposes.
+export const metadata: Metadata = {
+  title: 'Build Your Resume',
+  description: 'Start creating your professional resume. Fill in your details, choose a template, and see your resume update in real-time.',
+};
+
 
 export default function ResumaticPage() {
   return (
@@ -19,7 +28,6 @@ export default function ResumaticPage() {
             </div>
           </div>
         </div>
-        <Footer />
       </div>
     </ResumeProvider>
   );
