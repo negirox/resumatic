@@ -1,5 +1,3 @@
-
-'use client';
 import ResumeForm from '@/components/resumatic/resume-form';
 import ResumePreview from '@/components/resumatic/resume-preview';
 import { ResumeProvider } from '@/contexts/resume-context';
