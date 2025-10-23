@@ -25,9 +25,12 @@ import { usePathname } from 'next/navigation';
 export default function Header() {
     const pathname = usePathname();
     const isBuildPage = pathname === '/build';
-    const { template, dispatch } = useContext(ResumeContext) || {};
+    const resumeContext = useContext(ResumeContext);
     const { toast } = useToast();
     const [isExportingDocx, setIsExportingDocx] = useState(false);
+
+    const template = resumeContext?.template;
+    const dispatch = resumeContext?.dispatch;
 
     const handleTemplateChange = (value: Template) => {
         dispatch?.({ type: 'SET_TEMPLATE', payload: value });
