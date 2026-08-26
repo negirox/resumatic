@@ -2,6 +2,7 @@
 import type { ResumeData } from '@/lib/types';
 import { Mail, Phone, Home, Globe } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
+import { withLightness } from '@/lib/color-utils';
 
 const SectionTitle = ({ children, color }: { children: React.ReactNode, color: string }) => (
     <h3 className="text-lg font-bold pb-1 mb-2" style={{color: color, borderBottomColor: color}}>
@@ -17,7 +18,7 @@ export default function ModernTemplate({ data }: { data: ResumeData }) {
     return (
         <div className="w-full h-full bg-white text-gray-800 flex text-sm" style={{fontFamily}}>
             {/* Left Column */}
-            <div className="w-1/3 p-6" style={{backgroundColor: 'hsl(from var(--accent-color) h s 97%)'}}>
+            <div className="w-1/3 p-6" style={{backgroundColor: withLightness(accentColor, 97)}}>
                 <h1 className="text-3xl font-bold leading-tight" style={{color: accentColor}}>{personalInfo.name}</h1>
                 
                 <div className="mt-6">
@@ -45,7 +46,7 @@ export default function ModernTemplate({ data }: { data: ResumeData }) {
                             <p>{edu.degree}</p>
                             <p className="italic">{edu.fieldOfStudy}</p>
                             <p className="text-gray-500">{edu.startDate} - {edu.endDate}</p>
-                            {index < education.length - 1 && <Separator className="my-2" style={{backgroundColor: 'hsl(from var(--accent-color) h s 80%)'}} />}
+                            {index < education.length - 1 && <Separator className="my-2" style={{backgroundColor: withLightness(accentColor, 80)}} />}
                         </div>
                     ))}
                 </div>}
@@ -56,7 +57,7 @@ export default function ModernTemplate({ data }: { data: ResumeData }) {
                             <p className="font-bold">{cert.name}</p>
                             <p>{cert.issuer}</p>
                             <p className="text-gray-500">{cert.date}</p>
-                            {index < certifications.length - 1 && <Separator className="my-2" style={{backgroundColor: 'hsl(from var(--accent-color) h s 80%)'}} />}
+                            {index < certifications.length - 1 && <Separator className="my-2" style={{backgroundColor: withLightness(accentColor, 80)}} />}
                         </div>
                     ))}
                 </div>}

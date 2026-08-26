@@ -60,7 +60,15 @@ export type ResumeData = {
   styles: ResumeStyles;
 };
 
-export type Template = 'modern' | 'professional' | 'clean' | 'creative' | 'minimalist';
+export type Template =
+  | 'modern'
+  | 'professional'
+  | 'clean'
+  | 'creative'
+  | 'minimalist'
+  | 'executive'
+  | 'compact'
+  | 'elegant';
 
 export type Action =
   | { type: 'SET_STATE'; payload: ResumeState }

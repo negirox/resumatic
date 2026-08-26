@@ -1,8 +1,10 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { ThemeProvider } from '@/components/theme-provider';
 import Header from '@/components/resumatic/header';
+import CookieConsent from '@/components/resumatic/cookie-consent';
+import StructuredData from '@/components/resumatic/structured-data';
 
 export const metadata: Metadata = {
   title: {
@@ -19,13 +21,7 @@ export const metadata: Metadata = {
     description: 'Build a standout resume for free. Choose a template, fill in your details, and download your professional resume.',
     url: 'https://www.resumatic.app',
     siteName: 'Resumatic',
-    images: [
-      {
-        url: 'https://www.resumatic.app/og-image.png', // It's good practice to have an OG image
-        width: 1200,
-        height: 630,
-      },
-    ],
+    // Social preview image is generated automatically from src/app/opengraph-image.tsx
     locale: 'en_US',
     type: 'website',
   },
@@ -45,8 +41,16 @@ export const metadata: Metadata = {
     title: 'Resumatic: Free Online Resume Builder',
     description: 'Create your professional resume in minutes with multiple templates and easy export options.',
     // creator: '@yourtwitterhandle', // Add your Twitter handle if you have one
-    images: ['https://www.resumatic.app/og-image.png'],
   },
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#0f172a' },
+  ],
 };
 
 export default function RootLayout({
@@ -68,8 +72,7 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=PT+Sans:wght@700&family=Roboto:wght@400;500;700&family=Lato:wght@400;700&family=Open+Sans:wght@400;700&family=Merriweather:wght@400;700&display=swap"
           rel="stylesheet"
         />
-        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9187440931404634"
-     crossOrigin="anonymous"></script>
+        <StructuredData />
       </head>
       <body className="font-body antialiased">
         <ThemeProvider
@@ -85,6 +88,7 @@ export default function RootLayout({
             </main>
           </div>
           <Toaster />
+          <CookieConsent />
         </ThemeProvider>
       </body>
     </html>

@@ -13,6 +13,10 @@ export async function generateDocx(htmlContent: string) {
       table: { row: { cantSplit: true } },
       footer: false,
       header: false,
+      font: 'Arial',
+      fontSize: 22, // half-points -> 11pt, matches the on-screen preview's base size
+      margins: { top: 360, right: 360, bottom: 360, left: 360 }, // 0.25in — templates already carry their own padding
+      pageSize: { width: 12240, height: 15840 }, // US Letter, in twips
     });
     return fileBuffer.toString('base64');
   } catch (error) {

@@ -8,6 +8,9 @@ import ProfessionalTemplate from './templates/professional';
 import CleanTemplate from './templates/clean';
 import CreativeTemplate from './templates/creative';
 import MinimalistTemplate from './templates/minimalist';
+import ExecutiveTemplate from './templates/executive';
+import CompactTemplate from './templates/compact';
+import ElegantTemplate from './templates/elegant';
 
 const templates = {
   modern: ModernTemplate,
@@ -15,6 +18,9 @@ const templates = {
   clean: CleanTemplate,
   creative: CreativeTemplate,
   minimalist: MinimalistTemplate,
+  executive: ExecutiveTemplate,
+  compact: CompactTemplate,
+  elegant: ElegantTemplate,
 };
 
 export default function ResumePreview() {
