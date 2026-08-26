@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { ThemeProvider } from '@/components/theme-provider';
-import Header from '@/components/resumatic/header';
+import AppProviders from '@/components/resumatic/app-providers';
 import CookieConsent from '@/components/resumatic/cookie-consent';
 import StructuredData from '@/components/resumatic/structured-data';
 
@@ -81,12 +81,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <div className="flex flex-col min-h-screen">
-            <Header />
-            <main className="flex-1">
-              {children}
-            </main>
-          </div>
+          <AppProviders>{children}</AppProviders>
           <Toaster />
           <CookieConsent />
         </ThemeProvider>

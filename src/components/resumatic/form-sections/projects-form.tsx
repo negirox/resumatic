@@ -8,13 +8,16 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { PlusCircle, Trash2 } from 'lucide-react';
+import MoveButtons from '@/components/resumatic/move-buttons';
 
 export default function ProjectsForm() {
   const { resumeData, dispatch } = useContext(ResumeContext);
 
   const addProject = () => dispatch({ type: 'ADD_PROJECT' });
-  
+
   const removeProject = (id: string) => dispatch({ type: 'REMOVE_PROJECT', payload: { id } });
+
+  const moveProject = (id: string, direction: 'up' | 'down') => dispatch({ type: 'MOVE_PROJECT', payload: { id, direction } });
 
   const handleChange = (id: string, e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     dispatch({
@@ -28,7 +31,15 @@ export default function ProjectsForm() {
       {resumeData.projects.map((proj, index) => (
         <Card key={proj.id} className="bg-muted/50">
           <CardHeader className="flex flex-row items-center justify-between py-3 px-4">
-            <h3 className="font-semibold">Project #{index + 1}</h3>
+            <div className="flex items-center gap-1">
+              <MoveButtons
+                onMoveUp={() => moveProject(proj.id, 'up')}
+                onMoveDown={() => moveProject(proj.id, 'down')}
+                isFirst={index === 0}
+                isLast={index === resumeData.projects.length - 1}
+              />
+              <h3 className="font-semibold">Project #{index + 1}</h3>
+            </div>
             <Button variant="ghost" size="icon" onClick={() => removeProject(proj.id)} className="text-destructive hover:bg-destructive/10 hover:text-destructive">
               <Trash2 className="h-4 w-4" />
             </Button>

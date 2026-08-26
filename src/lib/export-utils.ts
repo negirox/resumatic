@@ -5,6 +5,16 @@ const PAGE_WIDTH_PX = 816;
 const PAGE_HEIGHT_PX = 1056;
 
 /**
+ * Opens the browser's native print dialog, scoped to #resume-content via the
+ * @media print rules in globals.css. Unlike the html2canvas-based PDF export
+ * below, "Save as PDF" through this path produces real, selectable,
+ * ATS-parseable text instead of a flattened image.
+ */
+export function printResume() {
+  window.print();
+}
+
+/**
  * Captures the resume preview and saves it as a (possibly multi-page) PDF.
  * The element is captured at its natural, un-clamped height so long resumes
  * are split across multiple Letter-sized pages instead of being cropped to one.

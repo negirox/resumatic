@@ -11,7 +11,7 @@ const SectionTitle = ({ children, color }: { children: React.ReactNode, color: s
 );
 
 export default function ModernTemplate({ data }: { data: ResumeData }) {
-    const { personalInfo, experience, education, skills, projects, certifications, styles } = data;
+    const { personalInfo, experience, education, skills, projects, certifications, customSections, styles } = data;
     const accentColor = styles.accentColor;
     const fontFamily = styles.fontFamily;
     
@@ -102,6 +102,24 @@ export default function ModernTemplate({ data }: { data: ResumeData }) {
                         ))}
                     </div>
                 </div>}
+
+                {customSections?.map(section => section.items.length > 0 && (
+                    <div key={section.id}>
+                        <SectionTitle color={accentColor}>{section.title}</SectionTitle>
+                        <div className="space-y-3">
+                            {section.items.map(item => (
+                                <div key={item.id} className="text-xs">
+                                    <div className="flex justify-between items-baseline">
+                                        <h4 className="font-bold">{item.heading}</h4>
+                                        {item.date && <p className="text-gray-500 text-right">{item.date}</p>}
+                                    </div>
+                                    {item.subheading && <p className="italic">{item.subheading}</p>}
+                                    {item.description && <p className="mt-1">{item.description}</p>}
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                ))}
             </div>
         </div>
     );

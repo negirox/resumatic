@@ -13,7 +13,7 @@ const SectionTitle = ({ children, color }: { children: React.ReactNode; color: s
 );
 
 export default function ExecutiveTemplate({ data }: { data: ResumeData }) {
-  const { personalInfo, experience, education, skills, projects, certifications, styles } = data;
+  const { personalInfo, experience, education, skills, projects, certifications, customSections, styles } = data;
   const accentColor = styles.accentColor;
   const fontFamily = styles.fontFamily;
 
@@ -121,6 +121,24 @@ export default function ExecutiveTemplate({ data }: { data: ResumeData }) {
             </div>
           </div>
         )}
+
+        {customSections?.map(section => section.items.length > 0 && (
+          <div key={section.id}>
+            <SectionTitle color={accentColor}>{section.title}</SectionTitle>
+            <div className="space-y-3">
+              {section.items.map(item => (
+                <div key={item.id} className="text-xs">
+                  <div className="flex justify-between items-baseline">
+                    <h4 className="font-bold text-sm">{item.heading}</h4>
+                    {item.date && <p className="text-gray-500">{item.date}</p>}
+                  </div>
+                  {item.subheading && <p className="font-semibold" style={{ color: accentColor }}>{item.subheading}</p>}
+                  {item.description && <p className="text-gray-700 mt-1">{item.description}</p>}
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
       </main>
     </div>
   );

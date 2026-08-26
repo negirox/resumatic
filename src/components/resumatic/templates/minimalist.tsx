@@ -7,8 +7,8 @@ const SectionTitle = ({ children }: { children: React.ReactNode }) => (
 );
 
 export default function MinimalistTemplate({ data }: { data: ResumeData }) {
-    const { personalInfo, experience, education, skills, projects, certifications, styles } = data;
-    
+    const { personalInfo, experience, education, skills, projects, certifications, customSections, styles } = data;
+
     const accentColor = styles.accentColor;
     const fontFamily = styles.fontFamily;
     
@@ -67,6 +67,24 @@ export default function MinimalistTemplate({ data }: { data: ResumeData }) {
                                 ))}
                             </div>
                         </div>}
+
+                        {customSections?.map(section => section.items.length > 0 && (
+                            <div key={section.id}>
+                                <SectionTitle>{section.title}</SectionTitle>
+                                <div className="space-y-3">
+                                    {section.items.map(item => (
+                                        <div key={item.id}>
+                                            <div className="flex items-baseline gap-2">
+                                                <h4 className="font-normal text-base">{item.heading}</h4>
+                                                {item.date && <span className="text-gray-500 text-xs">{item.date}</span>}
+                                            </div>
+                                            {item.subheading && <p className="text-sm text-gray-600">{item.subheading}</p>}
+                                            {item.description && <p className="text-xs mt-1 text-gray-500">{item.description}</p>}
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        ))}
                     </div>
 
                     {/* Sidebar Column */}

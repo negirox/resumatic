@@ -1,6 +1,6 @@
 'use client';
 import type { ResumeData } from '@/lib/types';
-import { Mail, Phone, Home, Globe, Star, Zap, Rocket, Award } from 'lucide-react';
+import { Mail, Phone, Home, Globe, Star, Zap, Rocket, Award, ListPlus } from 'lucide-react';
 
 const SectionTitle = ({ icon, children }: { icon: React.ReactNode, children: React.ReactNode }) => (
     <h3 className="text-2xl font-bold text-gray-800 flex items-center gap-2 mb-4 mt-6">
@@ -10,8 +10,8 @@ const SectionTitle = ({ icon, children }: { icon: React.ReactNode, children: Rea
 );
 
 export default function CreativeTemplate({ data }: { data: ResumeData }) {
-    const { personalInfo, experience, education, skills, projects, certifications, styles } = data;
-    
+    const { personalInfo, experience, education, skills, projects, certifications, customSections, styles } = data;
+
     const accentColor = styles.accentColor;
     const fontFamily = styles.fontFamily;
 
@@ -104,6 +104,24 @@ export default function CreativeTemplate({ data }: { data: ResumeData }) {
                         ))}
                     </div>
                 </div>}
+
+                {customSections?.map(section => section.items.length > 0 && (
+                    <div key={section.id}>
+                        <SectionTitle icon={<ListPlus style={{color: accentColor}} />}>{section.title}</SectionTitle>
+                        <div className="space-y-3">
+                            {section.items.map(item => (
+                                <div key={item.id} className="bg-white p-3 rounded-lg shadow-sm">
+                                    <div className="flex justify-between items-baseline">
+                                        <h4 className="font-semibold">{item.heading}</h4>
+                                        {item.date && <p className="text-gray-500 text-xs">{item.date}</p>}
+                                    </div>
+                                    {item.subheading && <p className="text-sm text-gray-600">{item.subheading}</p>}
+                                    {item.description && <p className="text-xs mt-1">{item.description}</p>}
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                ))}
             </main>
         </div>
     );

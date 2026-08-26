@@ -3,9 +3,9 @@
 import { useContext, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Download, Save, Menu, Loader2, Link as LinkIcon, Edit, Pointer } from 'lucide-react';
+import { Download, Save, Menu, Loader2, Edit, Pointer, ChevronDown, FileText, FileType, Printer, Braces } from 'lucide-react';
 import Link from 'next/link';
-import { ResumeContext, ResumeProvider } from '@/contexts/resume-context';
+import { ResumeContext } from '@/contexts/resume-context';
 import type { Template } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
 import {
@@ -18,15 +18,26 @@ import {
 import { saveAs } from 'file-saver';
 import { generateDocx } from '@/app/actions';
 import { usePathname } from 'next/navigation';
-import { exportResumeAsPdf, prepareResumeHtmlForDocx } from '@/lib/export-utils';
+import { exportResumeAsPdf, prepareResumeHtmlForDocx, printResume } from '@/lib/export-utils';
+import { downloadResumeJson } from '@/lib/json-export';
 
+const TEMPLATE_OPTIONS: { value: Template; label: string }[] = [
+    { value: 'modern', label: 'Modern' },
+    { value: 'professional', label: 'Professional' },
+    { value: 'clean', label: 'Clean' },
+    { value: 'creative', label: 'Creative' },
+    { value: 'minimalist', label: 'Minimalist' },
+    { value: 'executive', label: 'Executive' },
+    { value: 'compact', label: 'Compact' },
+    { value: 'elegant', label: 'Elegant' },
+];
 
 export default function Header() {
     const pathname = usePathname();
     const isBuildPage = pathname === '/build';
 
     const HeaderContent = () => {
-        const { template, dispatch } = useContext(ResumeContext) || {};
+        const { resumeData, template, dispatch, resumeList, activeResumeId } = useContext(ResumeContext) || {};
         const { toast } = useToast();
         const [isExportingDocx, setIsExportingDocx] = useState(false);
         const [isExportingPdf, setIsExportingPdf] = useState(false);
@@ -97,6 +108,24 @@ export default function Header() {
             }
         };
 
+        const handleExportJson = () => {
+            const name = resumeList?.find((r) => r.id === activeResumeId)?.name ?? 'resume';
+            downloadResumeJson({ resumeData, template }, `${name.toLowerCase().replace(/\s+/g, '-')}.json`);
+        };
+
+        const templateSelect = (
+            <Select value={template} onValueChange={handleTemplateChange}>
+                <SelectTrigger className="w-[150px]">
+                    <SelectValue placeholder="Select template" />
+                </SelectTrigger>
+                <SelectContent>
+                    {TEMPLATE_OPTIONS.map((opt) => (
+                        <SelectItem key={opt.value} value={opt.value}>{opt.label}</SelectItem>
+                    ))}
+                </SelectContent>
+            </Select>
+        );
+
         return (
             <>
                  <nav className="hidden md:flex items-center gap-4 text-sm font-medium text-muted-foreground">
@@ -110,35 +139,33 @@ export default function Header() {
                         <>
                             <div className="flex items-center gap-2">
                                 <span className="text-sm font-medium text-muted-foreground">Template:</span>
-                                <Select value={template} onValueChange={handleTemplateChange}>
-                                <SelectTrigger className="w-[150px]">
-                                    <SelectValue placeholder="Select template" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    <SelectItem value="modern">Modern</SelectItem>
-                                    <SelectItem value="professional">Professional</SelectItem>
-                                    <SelectItem value="clean">Clean</SelectItem>
-                                    <SelectItem value="creative">Creative</SelectItem>
-                                    <SelectItem value="minimalist">Minimalist</SelectItem>
-                                    <SelectItem value="executive">Executive</SelectItem>
-                                    <SelectItem value="compact">Compact</SelectItem>
-                                    <SelectItem value="elegant">Elegant</SelectItem>
-                                </SelectContent>
-                                </Select>
+                                {templateSelect}
                             </div>
                             <Button variant="outline" onClick={handleSaveProgress}>
                             <Save className="mr-2 h-4 w-4" /> Save
                             </Button>
-                            <div className="flex gap-2">
-                            <Button onClick={handleExportPdf} disabled={isExporting}>
-                                {isExportingPdf ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Download className="mr-2 h-4 w-4" />}
-                                PDF
-                            </Button>
-                            <Button onClick={handleExportDocx} variant="secondary" disabled={isExporting}>
-                                {isExportingDocx ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Download className="mr-2 h-4 w-4" />}
-                                DOCX
-                            </Button>
-                            </div>
+                            <DropdownMenu>
+                                <DropdownMenuTrigger asChild>
+                                    <Button disabled={isExporting}>
+                                        {isExporting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Download className="mr-2 h-4 w-4" />}
+                                        Download <ChevronDown className="ml-1 h-3.5 w-3.5" />
+                                    </Button>
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent align="end">
+                                    <DropdownMenuItem onClick={handleExportPdf} disabled={isExporting}>
+                                        <FileText className="mr-2 h-4 w-4" /> PDF (exact design)
+                                    </DropdownMenuItem>
+                                    <DropdownMenuItem onClick={printResume} disabled={isExporting}>
+                                        <Printer className="mr-2 h-4 w-4" /> Print / Save as PDF (selectable text)
+                                    </DropdownMenuItem>
+                                    <DropdownMenuItem onClick={handleExportDocx} disabled={isExporting}>
+                                        <FileType className="mr-2 h-4 w-4" /> Word (.docx)
+                                    </DropdownMenuItem>
+                                    <DropdownMenuItem onClick={handleExportJson} disabled={isExporting}>
+                                        <Braces className="mr-2 h-4 w-4" /> JSON (backup)
+                                    </DropdownMenuItem>
+                                </DropdownMenuContent>
+                            </DropdownMenu>
                         </>
                     ) : (
                         <Button asChild>
@@ -159,33 +186,25 @@ export default function Header() {
                                 <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
                                     <div className="flex items-center gap-2 w-full">
                                         <span className="text-sm font-medium text-muted-foreground">Template:</span>
-                                        <Select value={template} onValueChange={handleTemplateChange}>
-                                            <SelectTrigger className="w-full">
-                                                <SelectValue placeholder="Select template" />
-                                            </SelectTrigger>
-                                            <SelectContent>
-                                                <SelectItem value="modern">Modern</SelectItem>
-                                                <SelectItem value="professional">Professional</SelectItem>
-                                                <SelectItem value="clean">Clean</SelectItem>
-                                                <SelectItem value="creative">Creative</SelectItem>
-                                                <SelectItem value="minimalist">Minimalist</SelectItem>
-                                                <SelectItem value="executive">Executive</SelectItem>
-                                                <SelectItem value="compact">Compact</SelectItem>
-                                                <SelectItem value="elegant">Elegant</SelectItem>
-                                            </SelectContent>
-                                        </Select>
+                                        {templateSelect}
                                     </div>
                                 </DropdownMenuItem>
                                 <DropdownMenuItem onClick={handleSaveProgress}>
                                     <Save className="mr-2 h-4 w-4" /> Save
                                 </DropdownMenuItem>
                                 <DropdownMenuItem onClick={handleExportPdf} disabled={isExporting}>
-                                    {isExportingPdf ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Download className="mr-2 h-4 w-4" />}
-                                    Export PDF
+                                    {isExportingPdf ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <FileText className="mr-2 h-4 w-4" />}
+                                    PDF (exact design)
+                                </DropdownMenuItem>
+                                <DropdownMenuItem onClick={printResume} disabled={isExporting}>
+                                    <Printer className="mr-2 h-4 w-4" /> Print / Save as PDF (text)
                                 </DropdownMenuItem>
                                 <DropdownMenuItem onClick={handleExportDocx} disabled={isExporting}>
-                                    {isExportingDocx ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Download className="mr-2 h-4 w-4" />}
-                                    Export DOCX
+                                    {isExportingDocx ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <FileType className="mr-2 h-4 w-4" />}
+                                    Word (.docx)
+                                </DropdownMenuItem>
+                                <DropdownMenuItem onClick={handleExportJson} disabled={isExporting}>
+                                    <Braces className="mr-2 h-4 w-4" /> JSON (backup)
                                 </DropdownMenuItem>
                             </>
                         )}
@@ -219,13 +238,7 @@ export default function Header() {
       <Link href="/">
         <h1 className="text-2xl font-headline font-bold text-primary">Resumatic</h1>
       </Link>
-      {isBuildPage ? (
-          <ResumeProvider>
-              <HeaderContent/>
-          </ResumeProvider>
-      ) : (
-          <HeaderContent/>
-      )}
+      <HeaderContent/>
     </header>
   );
 }

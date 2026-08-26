@@ -83,3 +83,31 @@
     @apply bg-background text-foreground;
   }
 }
+
+/*
+ * Print / "Save as PDF" output for the resume preview only.
+ * html2canvas-based export produces an image (no selectable/ATS-parseable
+ * text); this path uses the browser's native print pipeline instead, which
+ * keeps #resume-content as real, selectable text.
+ */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #resume-content,
+  #resume-content * {
+    visibility: visible;
+  }
+  #resume-content {
+    position: absolute !important;
+    inset: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+  }
+  @page {
+    size: letter;
+    margin: 0.5in;
+  }
+}

@@ -9,7 +9,7 @@ const SectionTitle = ({ children, color }: { children: React.ReactNode; color: s
 );
 
 export default function CompactTemplate({ data }: { data: ResumeData }) {
-  const { personalInfo, experience, education, skills, projects, certifications, styles } = data;
+  const { personalInfo, experience, education, skills, projects, certifications, customSections, styles } = data;
   const accentColor = styles.accentColor;
   const fontFamily = styles.fontFamily;
 
@@ -104,6 +104,22 @@ export default function CompactTemplate({ data }: { data: ResumeData }) {
             )}
           </div>
         </div>
+
+        {customSections?.map(section => section.items.length > 0 && (
+          <div key={section.id}>
+            <SectionTitle color={accentColor}>{section.title}</SectionTitle>
+            <div className="space-y-1">
+              {section.items.map(item => (
+                <p key={item.id} className="text-[11px]">
+                  <span className="font-semibold">{item.heading}</span>
+                  {item.subheading ? ` — ${item.subheading}` : ''}
+                  {item.date ? ` (${item.date})` : ''}
+                  {item.description ? `: ${item.description}` : ''}
+                </p>
+              ))}
+            </div>
+          </div>
+        ))}
       </main>
     </div>
   );

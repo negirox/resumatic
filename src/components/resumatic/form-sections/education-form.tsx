@@ -7,13 +7,16 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { PlusCircle, Trash2 } from 'lucide-react';
+import MoveButtons from '@/components/resumatic/move-buttons';
 
 export default function EducationForm() {
   const { resumeData, dispatch } = useContext(ResumeContext);
 
   const addEducation = () => dispatch({ type: 'ADD_EDUCATION' });
-  
+
   const removeEducation = (id: string) => dispatch({ type: 'REMOVE_EDUCATION', payload: { id } });
+
+  const moveEducation = (id: string, direction: 'up' | 'down') => dispatch({ type: 'MOVE_EDUCATION', payload: { id, direction } });
 
   const handleChange = (id: string, e: React.ChangeEvent<HTMLInputElement>) => {
     dispatch({
@@ -27,7 +30,15 @@ export default function EducationForm() {
       {resumeData.education.map((edu, index) => (
         <Card key={edu.id} className="bg-muted/50">
           <CardHeader className="flex flex-row items-center justify-between py-3 px-4">
-            <h3 className="font-semibold">Education #{index + 1}</h3>
+            <div className="flex items-center gap-1">
+              <MoveButtons
+                onMoveUp={() => moveEducation(edu.id, 'up')}
+                onMoveDown={() => moveEducation(edu.id, 'down')}
+                isFirst={index === 0}
+                isLast={index === resumeData.education.length - 1}
+              />
+              <h3 className="font-semibold">Education #{index + 1}</h3>
+            </div>
             <Button variant="ghost" size="icon" onClick={() => removeEducation(edu.id)} className="text-destructive hover:bg-destructive/10 hover:text-destructive">
               <Trash2 className="h-4 w-4" />
             </Button>
